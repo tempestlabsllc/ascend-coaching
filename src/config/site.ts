@@ -180,6 +180,10 @@ export const guides: Guide[] = [
   // { id: "fat-loss-starter", title: "Fat Loss Starter Guide", priceCents: 2900, description: "...", pages: 40, file: "fat-loss-starter.pdf" },
 ];
 
+// New clients: % off their first month of coaching, applied automatically at checkout
+// for anyone who has never had a plan. Set enabled: false to turn it off.
+export const newClientDiscount = { enabled: true, percent: 15 };
+
 // 3-month plans: billed every 3 months at a discount off the monthly price.
 export const threeMonth = { months: 3, discountPercent: 15 };
 export function threeMonthTotalCents(monthlyCents: number) {

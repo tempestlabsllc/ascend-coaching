@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { tiers, formatPrice, threeMonth, threeMonthTotalCents, type Tier } from "@/config/site";
+import { tiers, formatPrice, threeMonth, threeMonthTotalCents, newClientDiscount, type Tier } from "@/config/site";
+import { firstMonthCents, newClientSavingsCents } from "@/new-client-price";
 import BuyButton from "./BuyButton";
 
 type Look = { head: string; name: string; sub: string; price: string; muted: string; badge: string; badgeText: string; check: string; button: string; frame: string; glow: string };
@@ -109,7 +110,21 @@ function TierCard({ t, term }: { t: Tier; term: "monthly" | "3month" }) {
             </ul>
           )}
           <div className="flex-1" />
-          <div className="mt-7"><BuyButton kind="tier" id={t.id} term={term} label={`Choose ${t.name}`} className={s.button} /></div>
+          {newClientDiscount.enabled && (
+            <p className="mt-7 rounded-xl bg-brand/10 px-4 py-3 text-sm text-ink">
+              <strong>New client? {newClientDiscount.percent}% off your first month.</strong>{" "}
+              {is3
+                ? <>You save {formatPrice(newClientSavingsCents(t))} on your first payment.</>
+                : <>Your first month is {formatPrice(firstMonthCents(t))}, then {formatPrice(t.priceCents)}/month.</>}
+            </p>
+          )}
+          <div className={newClientDiscount.enabled ? "mt-4" : "mt-7"}>
+            <BuyButton
+              kind="tier" id={t.id} term={term} label={`Choose ${t.name}`} className={s.button}
+              askEmail
+              emailNote={newClientDiscount.enabled ? `New clients get ${newClientDiscount.percent}% off their first month, applied automatically at checkout.` : undefined}
+            />
+          </div>
         </div>
       </div>
     </div>
