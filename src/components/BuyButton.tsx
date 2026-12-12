@@ -2,9 +2,9 @@
 import { useState } from "react";
 
 export default function BuyButton({
-  kind, id, label, className = "btn-primary w-full", term, askEmail = false, emailNote,
+  kind, id, label, className = "btn-primary w-full", askEmail = false, emailNote,
 }: {
-  kind: "tier" | "guide"; id: string; label: string; className?: string; term?: "monthly" | "3month";
+  kind: "tier" | "guide"; id: string; label: string; className?: string;
   /** Ask for an email before checkout (coaching plans: used for the new-client discount). */
   askEmail?: boolean;
   emailNote?: string;
@@ -20,7 +20,7 @@ export default function BuyButton({
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind, id, term, ...(askEmail ? { email } : {}) }),
+        body: JSON.stringify({ kind, id, ...(askEmail ? { email } : {}) }),
       });
       const data = await res.json();
       if (data.url) window.location.href = data.url;

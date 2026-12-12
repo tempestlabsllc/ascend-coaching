@@ -1,11 +1,11 @@
 import { NextResponse, after } from "next/server";
 import { ensureWebhook } from "@/stripe-setup";
-import { tiers, guides, site, threeMonth, threeMonthTotalCents, newClientDiscount, type Tier } from "@/config/site";
+import { tiers, guides, site, newClientDiscount } from "@/config/site";
 import { stripe } from "@/lib";
 import { isNewClient, newClientCoupon } from "@/new-client";
 
 export async function POST(req: Request) {
-  const { kind, id, term, email: rawEmail } = await req.json().catch(() => ({}));
+  const { kind, id, email: rawEmail } = await req.json().catch(() => ({}));
   const email = typeof rawEmail === "string" ? rawEmail.trim() : "";
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ message: "Enter a valid email." }, { status: 400 });
   const item = kind === "tier" ? tiers.find((t) => t.id === id) : guides.find((g) => g.id === id);
@@ -23,16 +23,15 @@ export async function POST(req: Request) {
   const siteUrl = new URL(req.url).origin;
 
   const isSub = kind === "tier" && "interval" in item && item.interval === "month";
-  const is3 = isSub && term === "3month";
-  const name = "name" in item ? `${item.name} Coaching${is3 ? ` (${threeMonth.months}-month plan)` : ""}` : item.title;
-  const amount = is3 ? threeMonthTotalCents(item.priceCents) : item.priceCents;
+  const name = "name" in item ? `${item.name} Coaching` : item.title;
+  const amount = item.priceCents;
 
   // New clients (no earlier coaching plan under this email) get the first-month discount
   // automatically. The email is passed to Stripe so checkout uses that same address.
   let coupon: string | null = null;
   if (isSub && email && newClientDiscount.enabled) {
     try {
-      if (await isNewClient(email)) coupon = await newClientCoupon(item as Tier, is3);
+      if (await isNewClient(email)) coupon = await newClientCoupon();
     } catch (e) {
       console.error("New-client discount check failed", (e as Error)?.message ?? e);
     }
@@ -46,10 +45,10 @@ export async function POST(req: Request) {
         unit_amount: amount,
         product_data: { name, tax_code: "txcd_10000000" }, // general electronically supplied services
         ...(process.env.STRIPE_AUTOMATIC_TAX === "true" ? { tax_behavior: "exclusive" as const } : {}),
-        ...(isSub ? { recurring: { interval: "month" as const, interval_count: is3 ? threeMonth.months : 1 } } : {}),
+        ...(isSub ? { recurring: { interval: "month" as const, interval_count: 1 } } : {}),
       },
     }],
-    metadata: { kind, id, term: is3 ? "3month" : "monthly", ...(coupon ? { new_client_discount: coupon } : {}) },
+    metadata: { kind, id, ...(isSub ? { term: "monthly" } : {}), ...(coupon ? { new_client_discount: coupon } : {}) },
     ...(email ? { customer_email: email } : {}),
     // Shown next to the pay button on Stripe's checkout page.
     ...(kind === "tier"
@@ -66,7 +65,7 @@ export async function POST(req: Request) {
     // Invoicing: subscriptions create invoices automatically; one-time purchases
     // (guides) get a paid invoice PDF emailed to the buyer too.
     ...(isSub
-      ? { subscription_data: { billing_mode: { type: "flexible" as const }, metadata: { tier: id, term: is3 ? "3month" : "monthly" } } }
+      ? { subscription_data: { billing_mode: { type: "flexible" as const }, metadata: { tier: id, term: "monthly" } } }
       : { invoice_creation: { enabled: true } }),
     success_url: `${siteUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${siteUrl}/${kind === "tier" ? "coaching" : "shop"}`,

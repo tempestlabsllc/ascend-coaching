@@ -29,19 +29,19 @@ export async function getRevenue(s: Stripe, since = 0) {
 }
 
 export async function getSubscriptions(s: Stripe, since = 0) {
-  const byPlan = new Map<string, { name: string; monthly: number; threeMonth: number; mrr: number }>();
+  const byPlan = new Map<string, { name: string; count: number; mrr: number }>();
   let mrr = 0, n = 0;
   for await (const sub of s.subscriptions.list({ status: "active", limit: 100, ...after(since) })) {
     if (++n > CAP) break;
     const tierId = sub.metadata?.tier ?? "other";
     const name = tiers.find((t) => t.id === tierId)?.name ?? "Other";
-    const row = byPlan.get(tierId) ?? { name, monthly: 0, threeMonth: 0, mrr: 0 };
+    const row = byPlan.get(tierId) ?? { name, count: 0, mrr: 0 };
     const perMonth = sub.items.data.reduce((sum, it) => {
       const p = it.price;
       const months = p.recurring?.interval === "year" ? 12 * (p.recurring.interval_count ?? 1) : (p.recurring?.interval_count ?? 1);
       return sum + ((p.unit_amount ?? 0) * (it.quantity ?? 1)) / months;
     }, 0);
-    if (sub.metadata?.term === "3month") row.threeMonth++; else row.monthly++;
+    row.count++;
     row.mrr += perMonth;
     mrr += perMonth;
     byPlan.set(tierId, row);
@@ -57,7 +57,7 @@ export async function getRecentPurchases(s: Stripe, since = 0) {
     const m = cs.metadata ?? {};
     const item =
       m.kind === "tier"
-        ? `${tiers.find((t) => t.id === m.id)?.name ?? m.id} coaching${m.term === "3month" ? " (3-month)" : ""}`
+        ? `${tiers.find((t) => t.id === m.id)?.name ?? m.id} coaching`
         : m.kind === "guide"
           ? (guides.find((g) => g.id === m.id)?.title ?? "Guide")
           : "Purchase";
@@ -116,7 +116,6 @@ export async function getClients(s: Stripe, since = 0) {
       email: c?.email ?? "",
       phone: c?.phone ?? "",
       plan: tierName(sub.metadata?.tier),
-      term: sub.metadata?.term === "3month" ? "3-month" : "Monthly",
       start: sub.start_date,
       renews: Number.isFinite(renewalOf(sub)) ? renewalOf(sub) : null,
       status: sub.status,

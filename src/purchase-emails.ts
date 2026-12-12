@@ -21,7 +21,7 @@ export async function handleCompletedCheckout(sessionOrId: string | Stripe.Check
   if (isPaid(s)) {
     const m = s.metadata ?? {};
     const item = m.kind === "tier"
-      ? `${tiers.find((t) => t.id === m.id)?.name ?? "Coaching"} coaching${m.term === "3month" ? " (3-month)" : ""}`
+      ? `${tiers.find((t) => t.id === m.id)?.name ?? "Coaching"} coaching`
       : (guides.find((g) => g.id === m.id)?.title ?? "Guide");
     const who = s.customer_details?.name || to || "Someone";
     await logActivity("purchase", `New purchase: ${item} (${formatPrice(s.amount_total ?? 0)})`, `${who}${to && who !== to ? ` · ${to}` : ""} just bought ${item}.`, { key: `checkout:${s.id}`, alert: false }); // the sale email below is the alert
@@ -35,7 +35,6 @@ export async function handleCompletedCheckout(sessionOrId: string | Stripe.Check
 
     if (s.metadata?.kind === "tier") {
       const tier = tiers.find((t) => t.id === s.metadata?.id);
-      const term = s.metadata?.term === "3month" ? " (3-month plan)" : "";
       const subId = typeof s.subscription === "string" ? s.subscription : s.subscription?.id;
       const eliteBlock =
         tier?.id === "elite" && subId
@@ -47,8 +46,8 @@ export async function handleCompletedCheckout(sessionOrId: string | Stripe.Check
           : "";
       await sendEmail(
         to,
-        `Welcome to ${tier?.name ?? "Ascend"} coaching${term} (receipt inside)`,
-        emailLayout(`Welcome to ${tier?.name ?? ""} Coaching${term} 🎉`, `${hi}
+        `Welcome to ${tier?.name ?? "Ascend"} coaching (receipt inside)`,
+        emailLayout(`Welcome to ${tier?.name ?? ""} Coaching 🎉`, `${hi}
 <p style="margin:0 0 14px">Your payment went through and you're officially in.</p>
 <div style="margin:0 0 16px;padding:16px 18px;border-radius:12px;background:#e9fbef;border:1px solid #b7ebc6">
 <p style="margin:0 0 6px;font-weight:700;color:#0a0a0a">📲 Download WhatsApp, I'll message you there within 24 hours.</p>
@@ -77,7 +76,7 @@ ${receipt}`),
     // Heads-up to the coach for every sale, so nobody waits past the 24-hour promise.
     const item =
       s.metadata?.kind === "tier"
-        ? `${tiers.find((t) => t.id === s.metadata?.id)?.name ?? s.metadata?.id} coaching${s.metadata?.term === "3month" ? " (3-month plan)" : " (monthly)"}`
+        ? `${tiers.find((t) => t.id === s.metadata?.id)?.name ?? s.metadata?.id} coaching (monthly)`
         : guides.find((x) => x.id === s.metadata?.id)?.title ?? "Guide";
     const paid = s.amount_total != null ? `$${(s.amount_total / 100).toFixed(2)}` : "";
     await sendEmail(
@@ -131,7 +130,7 @@ async function receiptBlock(s: Stripe.Checkout.Session) {
   const m = s.metadata ?? {};
   const cur = s.currency ?? "usd";
   const tier = m.kind === "tier" ? tiers.find((t) => t.id === m.id) : undefined;
-  const item = tier ? `${tier.name} coaching${m.term === "3month" ? " (3-month plan)" : " (monthly)"}` : guides.find((g) => g.id === m.id)?.title ?? "Guide";
+  const item = tier ? `${tier.name} coaching (monthly)` : guides.find((g) => g.id === m.id)?.title ?? "Guide";
   const discount = s.total_details?.amount_discount ?? 0;
   const tax = s.total_details?.amount_tax ?? 0;
   const rows: [string, string][] = [
@@ -143,7 +142,7 @@ async function receiptBlock(s: Stripe.Checkout.Session) {
   if (discount) rows.push(["Discount", `−${money(discount, cur)}`]);
   if (tax) rows.push(["Tax", money(tax, cur)]);
   rows.push(["Total paid", money(s.amount_total, cur)]);
-  if (tier) rows.push(["Billing", `Renews automatically every ${m.term === "3month" ? "3 months" : "month"} until you cancel`]);
+  if (tier) rows.push(["Billing", `Renews automatically every month until you cancel`]);
   let link: string | null = null;
   const invId = typeof s.invoice === "string" ? s.invoice : s.invoice?.id;
   if (invId) {
@@ -160,7 +159,7 @@ export async function handleInvoicePaid(inv: Stripe.Invoice) {
   if (!storeConfigured()) await stripe.invoices.update(inv.id, { metadata: { emails_sent: "1" } }).catch(() => {});
   const meta = inv.parent?.subscription_details?.metadata ?? {};
   const tier = tiers.find((t) => t.id === meta.tier);
-  const plan = `${tier?.name ?? "Coaching"} coaching${meta.term === "3month" ? " (3-month plan)" : ""}`;
+  const plan = `${tier?.name ?? "Coaching"} coaching`;
   const to = inv.customer_email;
   const cur = inv.currency ?? "usd";
   if (to) {
