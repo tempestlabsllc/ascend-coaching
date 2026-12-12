@@ -1,7 +1,6 @@
 import type Stripe from "stripe";
 import { stripe } from "@/lib";
-import { site, newClientDiscount, type Tier } from "@/config/site";
-import { newClientSavingsCents } from "@/new-client-price";
+import { newClientDiscount } from "@/config/site";
 
 // New-client discount: % off the first month of coaching, applied automatically at
 // checkout for anyone who has never had a coaching plan. The coupons live in Stripe
@@ -30,10 +29,10 @@ export async function isNewClient(email: string) {
 
 const couponName = `New client: ${newClientDiscount.percent}% off first month`;
 
-/** The Stripe coupon for this plan and term, created once if it's missing. */
-export async function newClientCoupon(t: Tier, is3: boolean) {
+/** The Stripe coupon, created once if it's missing. */
+export async function newClientCoupon() {
   const s = stripe!;
-  const id = is3 ? `new-client-${newClientDiscount.percent}-3m-${newClientSavingsCents(t)}` : `new-client-${newClientDiscount.percent}-first-month`;
+  const id = `new-client-${newClientDiscount.percent}-first-month`;
   const existing = await s.coupons.retrieve(id).catch(() => null);
   if (existing && existing.valid) return existing.id;
   const params: Stripe.CouponCreateParams = {
@@ -41,7 +40,7 @@ export async function newClientCoupon(t: Tier, is3: boolean) {
     name: couponName,
     duration: "once",
     metadata: { created_by: "ascend-site", purpose: "new-client" },
-    ...(is3 ? { amount_off: newClientSavingsCents(t), currency: site.currency } : { percent_off: newClientDiscount.percent }),
+    percent_off: newClientDiscount.percent,
   };
   try {
     return (await s.coupons.create(params)).id;

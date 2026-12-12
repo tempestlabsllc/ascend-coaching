@@ -1,27 +1,25 @@
 "use client";
 import { useState } from "react";
-import { threeMonth } from "@/config/site";
 
-type Option = { id: string; name: string; monthly: string; threeMonth: string };
-type Props = { c: string; k: string; options: Option[]; currentTier?: string; currentTerm?: string; cancelling: boolean; pending: string | null };
+type Option = { id: string; name: string; price: string };
+type Props = { c: string; k: string; options: Option[]; currentTier?: string; cancelling: boolean; pending: string | null };
 
-export default function SwitchForm({ c, k, options, currentTier, currentTerm, cancelling, pending }: Props) {
+export default function SwitchForm({ c, k, options, currentTier, cancelling, pending }: Props) {
   const [tier, setTier] = useState(options.find((o) => o.id !== currentTier)?.id ?? options[0]?.id ?? "");
-  const [term, setTerm] = useState<"monthly" | "3month">(currentTerm === "3month" ? "3month" : "monthly");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [msg, setMsg] = useState("");
   const [confirmCancel, setConfirmCancel] = useState(false);
 
   async function send(action: string) {
     setStatus("sending");
-    const r = await fetch("/api/manage/switch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c, k, action, tier, term }) }).catch(() => null);
+    const r = await fetch("/api/manage/switch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c, k, action, tier }) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     setStatus(r?.ok ? "sent" : "error");
     setMsg(j.message || "Something went wrong. Please try again.");
   }
 
   if (status === "sent") return <p className="mt-6 rounded-2xl border border-brand/30 bg-mist p-4 text-black/80">{msg}</p>;
-  const isCurrent = tier === currentTier && term === (currentTerm === "3month" ? "3month" : "monthly");
+  const isCurrent = tier === currentTier;
 
   return (
     <>
@@ -47,13 +45,8 @@ export default function SwitchForm({ c, k, options, currentTier, currentTerm, ca
               <label key={o.id} className={`cursor-pointer rounded-2xl border-2 p-4 ${tier === o.id ? "border-brand bg-mist" : "border-black/10 bg-white"}`}>
                 <input type="radio" name="tier" value={o.id} checked={tier === o.id} onChange={() => setTier(o.id)} className="sr-only" />
                 <span className="block font-bold">{o.name}{o.id === currentTier && <span className="ml-2 rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-black/60">Current</span>}</span>
-                <span className="text-sm text-black/60">{term === "3month" ? o.threeMonth : o.monthly}</span>
+                <span className="text-sm text-black/60">{o.price}</span>
               </label>
-            ))}
-          </div>
-          <div className="flex gap-2 text-sm">
-            {(["monthly", "3month"] as const).map((t) => (
-              <button type="button" key={t} onClick={() => setTerm(t)} className={`rounded-full px-4 py-2 font-semibold ${term === t ? "bg-ink text-white" : "bg-black/5 text-black/70"}`}>{t === "monthly" ? "Monthly" : `3 Months (Save ${threeMonth.discountPercent}%)`}</button>
             ))}
           </div>
           <button className="btn-primary w-full" disabled={status === "sending" || isCurrent}>{status === "sending" ? "Working…" : isCurrent ? "This Is Your Current Plan" : "Switch From My Next Billing Date"}</button>

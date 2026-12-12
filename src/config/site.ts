@@ -184,14 +184,6 @@ export const guides: Guide[] = [
 // for anyone who has never had a plan. Set enabled: false to turn it off.
 export const newClientDiscount = { enabled: true, percent: 15 };
 
-// 3-month plans: billed every 3 months at a discount off the monthly price.
-export const threeMonth = { months: 3, discountPercent: 15 };
-export function threeMonthTotalCents(monthlyCents: number) {
-  // Whole-dollar monthly equivalent (rounded down), times 3, so per-month shows cleanly.
-  const perMonth = Math.floor((monthlyCents * (100 - threeMonth.discountPercent)) / 100 / 100) * 100;
-  return perMonth * threeMonth.months;
-}
-
 export function formatPrice(cents: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -245,7 +237,6 @@ export const faqs = [
   { q: "What app do you use?", a: "Your workouts and tracking live in the ABC Trainerize app (free for clients on iPhone and Android). You follow each session there, log your weights and reps, and track your progress. Day-to-day 1:1 contact with your coach happens on Trainerize or WhatsApp, whichever you prefer." },
   { q: "Do I need a gym?", a: "No. Plans can be built for a full gym, a home setup, or bodyweight only." },
   { q: "I'm a complete beginner. Is this for me?", a: "Yes. Every plan starts from where you are now, with clear instructions and form guidance." },
-  { q: "Can I switch tiers or cancel?", a: "Yes. Monthly plans can be upgraded, downgraded or cancelled anytime before your next billing date." },
-  { q: "Can I stop a 3-month plan early?", a: "The 3-month plan is paid up front at a discount, so it isn't refunded if you stop partway. You keep full coaching until your 3 months are up, and cancelling just stops it from renewing. If a serious injury or medical condition stops you, we refund any full unused months. Want more flexibility? Choose monthly." },
+  { q: "Can I switch tiers or cancel?", a: "Yes. Plans can be upgraded, downgraded or cancelled anytime before your next billing date." },
   { q: "What if I have an injury or medical condition?", a: "Tell me in the questionnaire and I'll work around it. For medical conditions, please get clearance from your doctor first." },
 ];

@@ -1,7 +1,6 @@
 "use client";
-import { useState } from "react";
-import { tiers, formatPrice, threeMonth, threeMonthTotalCents, newClientDiscount, type Tier } from "@/config/site";
-import { firstMonthCents, newClientSavingsCents } from "@/new-client-price";
+import { tiers, formatPrice, newClientDiscount, type Tier } from "@/config/site";
+import { firstMonthCents } from "@/new-client-price";
 import BuyButton from "./BuyButton";
 
 type Look = { head: string; name: string; sub: string; price: string; muted: string; badge: string; badgeText: string; check: string; button: string; frame: string; glow: string };
@@ -47,13 +46,11 @@ const looks: Record<Tier["color"], Look> = {
   },
 };
 
-function TierCard({ t, term }: { t: Tier; term: "monthly" | "3month" }) {
-  const is3 = term === "3month";
+function TierCard({ t }: { t: Tier }) {
   const s = looks[t.color];
   const [first, ...rest] = t.features;
   const inherits = /^Everything in /i.test(first);
   const list = inherits ? rest : t.features;
-  const monthly = is3 ? threeMonthTotalCents(t.priceCents) / threeMonth.months : t.priceCents;
 
   return (
     <div className={`lift h-full rounded-[1.4rem] p-[3px] ${s.frame} ${s.glow}`}>
@@ -70,16 +67,11 @@ function TierCard({ t, term }: { t: Tier; term: "monthly" | "3month" }) {
           </div>
           <p className={`mt-1 min-h-[2.5rem] text-sm leading-5 ${s.sub}`}>{t.blurb}</p>
           <p className={`mt-4 text-5xl font-extrabold tracking-tight ${s.price}`}>
-            {formatPrice(monthly)}
+            {formatPrice(t.priceCents)}
             <span className={`ml-1 text-base font-medium ${s.muted}`}>/month</span>
           </p>
           <p className={`mt-1 min-h-5 text-sm ${s.muted}`}>
-            {is3 ? (
-              <><span className="line-through">{formatPrice(t.priceCents * threeMonth.months)}</span>{" "}
-              <strong className={s.price}>{formatPrice(threeMonthTotalCents(t.priceCents))}</strong> billed every {threeMonth.months} months</>
-            ) : (
-              "Billed monthly. Cancel anytime."
-            )}
+            Billed monthly. Cancel anytime.
           </p>
         </div>
 
@@ -113,14 +105,12 @@ function TierCard({ t, term }: { t: Tier; term: "monthly" | "3month" }) {
           {newClientDiscount.enabled && (
             <p className="mt-7 rounded-xl bg-brand/10 px-4 py-3 text-sm text-ink">
               <strong>New client? {newClientDiscount.percent}% off your first month.</strong>{" "}
-              {is3
-                ? <>You save {formatPrice(newClientSavingsCents(t))} on your first payment.</>
-                : <>Your first month is {formatPrice(firstMonthCents(t))}, then {formatPrice(t.priceCents)}/month.</>}
+              Your first month is {formatPrice(firstMonthCents(t))}, then {formatPrice(t.priceCents)}/month.
             </p>
           )}
           <div className={newClientDiscount.enabled ? "mt-4" : "mt-7"}>
             <BuyButton
-              kind="tier" id={t.id} term={term} label={`Choose ${t.name}`} className={s.button}
+              kind="tier" id={t.id} label={`Choose ${t.name}`} className={s.button}
               askEmail
               emailNote={newClientDiscount.enabled ? `New clients get ${newClientDiscount.percent}% off their first month, applied automatically at checkout.` : undefined}
             />
@@ -132,27 +122,10 @@ function TierCard({ t, term }: { t: Tier; term: "monthly" | "3month" }) {
 }
 
 export default function TierCards() {
-  const [term, setTerm] = useState<"monthly" | "3month">("monthly");
-  const opt = (v: "monthly" | "3month", label: React.ReactNode) => (
-    <button
-      type="button"
-      onClick={() => setTerm(v)}
-      aria-pressed={term === v}
-      className={`rounded-full px-5 py-2 text-sm font-bold transition ${term === v ? "bg-brand text-white shadow" : "text-black/60 hover:text-ink"}`}
-    >
-      {label}
-    </button>
-  );
   return (
     <div>
-      <div className="mb-8 flex justify-center">
-        <div className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-card p-1">
-          {opt("monthly", "Monthly")}
-          {opt("3month", <>3 Months <span className={`ml-1 rounded-full px-2 py-0.5 text-xs ${term === "3month" ? "bg-white/25" : "bg-brand/15 text-brand-dark"}`}>Save {threeMonth.discountPercent}%</span></>)}
-        </div>
-      </div>
       <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {tiers.map((t) => <TierCard key={t.id} t={t} term={term} />)}
+        {tiers.map((t) => <TierCard key={t.id} t={t} />)}
       </div>
       <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-brand/20 bg-mist px-6 py-5 text-center sm:flex-row sm:text-left">
         <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white">

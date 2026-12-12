@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import LiveEffects from "@/components/LiveEffects";
 import PageBackground from "@/components/PageBackground";
 import Logo from "@/components/Logo";
+import DiscountPopup from "@/components/DiscountPopup";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LiveEffects />
         <Header />
         <main>{children}</main>
+        <DiscountPopup />
         <footer className="mt-24 border-t border-black/10 py-10 text-center text-sm text-black/60">
           <div className="mb-4 flex justify-center"><Logo /></div>
           <p>© {new Date().getFullYear()} {site.name} · <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>

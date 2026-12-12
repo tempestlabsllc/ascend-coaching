@@ -5,7 +5,7 @@ import {
   stripe, getRevenue, getSubscriptions, getRecentPurchases, getPromoCodes, couponOf, describeCoupon,
   getClients, getChurn, getGuideSales,
 } from "@/admin/data";
-import { formatPrice, threeMonth, guides, newClientDiscount } from "@/config/site";
+import { formatPrice, guides, newClientDiscount } from "@/config/site";
 import { intakeQuestions, checkInQuestions } from "@/admin/questions";
 import { readRecords, storeConfigured, getResetAt, type Stored } from "@/store";
 import { cookies } from "next/headers";
@@ -148,7 +148,7 @@ async function Overview(s: Stripe, since: number, sp: Params) {
       {subs.plans.length > 0 && (
         <Rows>{subs.plans.map((p) => (
           <Row key={p.name}>
-            <div><p className="font-semibold">{p.name}</p><p className="text-sm text-black/60">{p.monthly} monthly · {p.threeMonth} on {threeMonth.months}-month</p></div>
+            <div><p className="font-semibold">{p.name}</p><p className="text-sm text-black/60">{p.count} active</p></div>
             <p className="font-semibold tabular-nums">{money(p.mrr)}/mo</p>
           </Row>
         ))}</Rows>
@@ -197,7 +197,7 @@ async function Clients(s: Stripe, since: number) {
             return (
               <div key={c.id} className="rounded-2xl border border-black/10 p-4">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0"><p className="truncate font-semibold">{name}</p><p className="text-sm">{c.plan} · {c.term}</p></div>
+                  <div className="min-w-0"><p className="truncate font-semibold">{name}</p><p className="text-sm">{c.plan}</p></div>
                   <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${c.status === "active" && !c.cancelling ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-900"}`}>
                     {c.cancelling ? "Cancelling" : c.status === "active" ? "Active" : c.status.replace("_", " ")}
                   </span>

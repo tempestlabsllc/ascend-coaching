@@ -9,13 +9,13 @@ import { cancelAtEnd, cancelPendingSwitch, day, liveSub, planLabel, priceLabel, 
 // Plan actions from a client's signed manage link. Everything is done in Stripe right
 // away; the coach gets an alert (name, email, phone, plans) and the client a confirmation.
 export async function POST(req: Request) {
-  const { c, k, action = "switch", tier: tierId, term } = await req.json().catch(() => ({}));
+  const { c, k, action = "switch", tier: tierId } = await req.json().catch(() => ({}));
   if (!stripe || !validManageKey(c, k)) return NextResponse.json({ ok: false, message: "This link isn't valid. Request a new one below." }, { status: 400 });
   const customer = await stripe.customers.retrieve(c).catch(() => null);
   const sub = customer && !customer.deleted ? await liveSub(c) : null;
   if (!customer || customer.deleted || !sub) return NextResponse.json({ ok: false, message: `We couldn't find an active plan. Email ${site.email} and I'll sort it out.` }, { status: 404 });
 
-  const current = planLabel(sub.metadata?.tier, sub.metadata?.term);
+  const current = planLabel(sub.metadata?.tier);
   const client = who(customer);
   const mail = (subject: string, title: string, body: string) =>
     customer.email ? sendEmail(customer.email, subject, emailLayout(title, `${body}<p style="margin:14px 0 0;color:#6b7280;font-size:14px">Changed your mind? Use the same link again, or reply to this email.</p>`)).catch(() => false) : Promise.resolve(false);
@@ -28,14 +28,13 @@ export async function POST(req: Request) {
   if (action === "switch") {
     const t = tiers.find((x) => x.id === tierId);
     if (!t) return NextResponse.json({ ok: false, message: "Pick a plan." }, { status: 400 });
-    const is3 = term === "3month";
-    const next = planLabel(t.id, is3 ? "3month" : "monthly");
+    const next = planLabel(t.id);
     if (next === current) return NextResponse.json({ ok: false, message: "You're already on that plan." }, { status: 400 });
     try {
-      const at = await scheduleSwitch(sub, t, is3);
+      const at = await scheduleSwitch(sub, t);
       await logActivity("plan-change", `Plan switch: ${customer.name || customer.email} → ${t.name}`,
-        `${client} switched from ${current} to ${next} at ${priceLabel(t, is3)}. Done automatically in Stripe; starts ${day(at)}.`, { alert: true });
-      await mail("Your plan change is confirmed", "Plan Change Confirmed", `<p style="margin:0 0 14px">You're switching from <strong>${esc(current)}</strong> to <strong>${esc(next)}</strong> at ${esc(priceLabel(t, is3))}.</p>
+        `${client} switched from ${current} to ${next} at ${priceLabel(t)}. Done automatically in Stripe; starts ${day(at)}.`, { alert: true });
+      await mail("Your plan change is confirmed", "Plan Change Confirmed", `<p style="margin:0 0 14px">You're switching from <strong>${esc(current)}</strong> to <strong>${esc(next)}</strong> at ${esc(priceLabel(t))}.</p>
 <p style="margin:0">The new plan starts on your next billing date, <strong>${esc(day(at))}</strong>. Until then you stay on your current plan, with nothing extra to pay.</p>`);
       return NextResponse.json({ ok: true, message: `Done. You're switching to ${next} from ${day(at)}. A confirmation is on its way to your email.` });
     } catch (e) { return fail(e, `switch to ${next}`); }

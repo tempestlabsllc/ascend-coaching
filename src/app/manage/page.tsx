@@ -1,4 +1,4 @@
-import { site, tiers, formatPrice, threeMonth, threeMonthTotalCents } from "@/config/site";
+import { site, tiers, formatPrice } from "@/config/site";
 import { stripe } from "@/lib";
 import { CANCEL_NOTE, validManageKey } from "@/manage-link";
 import { day, liveSub, pendingOf, planLabel, renewalOf } from "@/plan-change";
@@ -18,8 +18,7 @@ export default async function ManagePage({ searchParams }: { searchParams: Promi
   const options = tiers.map((t) => ({
     id: t.id,
     name: t.name,
-    monthly: `${formatPrice(t.priceCents)}/month`,
-    threeMonth: `${formatPrice(threeMonthTotalCents(t.priceCents))} every ${threeMonth.months} months`,
+    price: `${formatPrice(t.priceCents)}/month`,
   }));
 
   return (
@@ -32,10 +31,10 @@ export default async function ManagePage({ searchParams }: { searchParams: Promi
         <>
           <div className="mt-6 rounded-3xl bg-ink p-6 text-white">
             <p className="text-xs font-bold uppercase tracking-widest text-[#89cff0]">{name ? `Hi ${name}, your plan` : "Your plan"}</p>
-            <p className="mt-1 text-2xl font-extrabold">{planLabel(sub.metadata?.tier, sub.metadata?.term)}</p>
+            <p className="mt-1 text-2xl font-extrabold">{planLabel(sub.metadata?.tier)}</p>
             <p className="mt-1 text-sm text-white/70">{sub.cancel_at_period_end ? "Ends" : "Next billing date"}: {day(renewalOf(sub))}</p>
           </div>
-          <SwitchForm c={c!} k={k!} options={options} currentTier={sub.metadata?.tier} currentTerm={sub.metadata?.term}
+          <SwitchForm c={c!} k={k!} options={options} currentTier={sub.metadata?.tier}
             cancelling={sub.cancel_at_period_end} pending={pending ? `You're switching to ${pending.label} on ${day(pending.at)}.` : null} />
           <p className="mt-6 text-center text-sm text-black/60">
             Need to update your card or download invoices? <a className="font-semibold text-brand-dark underline" href={`/api/manage?c=${encodeURIComponent(c!)}&k=${encodeURIComponent(k!)}`}>Open Billing Settings</a>
@@ -53,7 +52,6 @@ export default async function ManagePage({ searchParams }: { searchParams: Promi
       <div className="mt-8 rounded-2xl bg-ink p-5 text-white">
         <p className="text-xs font-bold uppercase tracking-widest text-[#89cff0]">Good to Know</p>
         <p className="mt-1 text-white/85">{CANCEL_NOTE}</p>
-        <p className="mt-2 text-sm text-white/60">3-month plans are paid up front, so cancelling stops the plan from renewing. See <a className="underline" href="/refunds">Refunds &amp; Cancellations</a>.</p>
       </div>
     </div>
   );

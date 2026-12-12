@@ -1,15 +1,13 @@
 import type Stripe from "stripe";
 import { stripe } from "@/lib";
-import { site, tiers, threeMonth, threeMonthTotalCents, formatPrice, type Tier } from "@/config/site";
+import { site, tiers, formatPrice, type Tier } from "@/config/site";
 
 // Self-serve plan changes: find a client's plan, switch it from their next billing date
 // (via a Stripe subscription schedule), or cancel it at the end of the paid period.
 
 const LIVE = ["active", "trialing", "past_due", "unpaid"];
-export const termLabel = (term?: string) => (term === "3month" ? "3-month" : "monthly");
-export const planLabel = (tierId?: string, term?: string) => `${tiers.find((t) => t.id === tierId)?.name ?? "Coaching"} (${termLabel(term)})`;
-export const priceLabel = (t: Tier, is3: boolean) =>
-  is3 ? `${formatPrice(threeMonthTotalCents(t.priceCents))} every ${threeMonth.months} months` : `${formatPrice(t.priceCents)}/month`;
+export const planLabel = (tierId?: string) => tiers.find((t) => t.id === tierId)?.name ?? "Coaching";
+export const priceLabel = (t: Tier) => `${formatPrice(t.priceCents)}/month`;
 export const renewalOf = (sub: Stripe.Subscription) => Math.min(...sub.items.data.map((it) => it.current_period_end));
 export const day = (ts: number) => new Date(ts * 1000).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" });
 
@@ -69,7 +67,7 @@ const priceId = (p: string | Stripe.Price | Stripe.DeletedPrice) => (typeof p ==
  * Switch a plan from the next billing date. Until then the client stays on (and keeps
  * paying for) their current plan; then the new plan and price start, with no proration.
  */
-export async function scheduleSwitch(sub: Stripe.Subscription, t: Tier, is3: boolean) {
+export async function scheduleSwitch(sub: Stripe.Subscription, t: Tier) {
   const s = stripe!;
   if (sub.cancel_at_period_end) sub = await s.subscriptions.update(sub.id, { cancel_at_period_end: false });
   const schedId = typeof sub.schedule === "string" ? sub.schedule : sub.schedule?.id;
@@ -77,7 +75,7 @@ export async function scheduleSwitch(sub: Stripe.Subscription, t: Tier, is3: boo
   const curStart = sched.current_phase?.start_date;
   const cur = sched.phases.find((p) => p.start_date === curStart) ?? sched.phases[0];
   const product = await productFor(t);
-  const meta = { ...sub.metadata, tier: t.id, term: is3 ? "3month" : "monthly" };
+  const meta = { ...sub.metadata, tier: t.id, term: "monthly" };
   delete (meta as Record<string, string>).pending_change;
   const nextPhase: Stripe.SubscriptionScheduleUpdateParams.Phase = {
     items: [{
@@ -85,14 +83,14 @@ export async function scheduleSwitch(sub: Stripe.Subscription, t: Tier, is3: boo
       price_data: {
         currency: site.currency,
         product,
-        unit_amount: is3 ? threeMonthTotalCents(t.priceCents) : t.priceCents,
-        recurring: { interval: "month", interval_count: is3 ? threeMonth.months : 1 },
+        unit_amount: t.priceCents,
+        recurring: { interval: "month", interval_count: 1 },
         ...(tax ? { tax_behavior: "exclusive" as const } : {}),
       },
     }],
     metadata: meta,
     proration_behavior: "none",
-    duration: { interval: "month", interval_count: is3 ? threeMonth.months : 1 },
+    duration: { interval: "month", interval_count: 1 },
     ...(tax ? { automatic_tax: { enabled: true } } : {}),
   };
   const curPhase = (items: Stripe.SubscriptionScheduleUpdateParams.Phase["items"]): Stripe.SubscriptionScheduleUpdateParams.Phase => ({
@@ -123,7 +121,7 @@ export async function scheduleSwitch(sub: Stripe.Subscription, t: Tier, is3: boo
     await s.subscriptionSchedules.update(sched.id, { end_behavior: "release", proration_behavior: "none", phases: [curPhase(restated), nextPhase] });
   }
   const when = cur.end_date;
-  await s.subscriptions.update(sub.id, { metadata: { pending_change: `${t.id}:${is3 ? "3month" : "monthly"}:${when}` } }).catch(() => {});
+  await s.subscriptions.update(sub.id, { metadata: { pending_change: `${t.id}:monthly:${when}` } }).catch(() => {});
   return when;
 }
 
@@ -153,5 +151,5 @@ export async function cancelPendingSwitch(sub: Stripe.Subscription) {
 export function pendingOf(sub: Stripe.Subscription) {
   const [tier, term, at] = (sub.metadata?.pending_change ?? "").split(":");
   if (!tier || !at) return null;
-  return { tier, term, at: Number(at), label: planLabel(tier, term) };
+  return { tier, term, at: Number(at), label: planLabel(tier) };
 }
