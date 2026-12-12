@@ -5,19 +5,6 @@ import BuyButton from "./BuyButton";
 
 type Look = { head: string; name: string; sub: string; price: string; muted: string; badge: string; badgeText: string; check: string; button: string; frame: string; glow: string };
 const looks: Record<Tier["color"], Look> = {
-  blue: {
-    head: "facet facet-sapphire",
-    name: "text-sapphire-shine",
-    sub: "text-white/85",
-    price: "text-white",
-    muted: "text-white/70",
-    badge: "bg-white/90 text-[#0f4a94]",
-    badgeText: "Advice Only",
-    check: "bg-[#2f86d0]",
-    button: "btn w-full tier-sapphire text-white [text-shadow:0_1px_3px_rgba(0,0,0,.45)] hover:opacity-90",
-    frame: "tier-sapphire",
-    glow: "shadow-[0_30px_60px_-25px_rgba(58,154,217,.6)]",
-  },
   grey: {
     head: "facet facet-silver",
     name: "text-ink",
@@ -149,7 +136,7 @@ export default function TierCards() {
           {opt("3month", <>3 Months <span className={`ml-1 rounded-full px-2 py-0.5 text-xs ${term === "3month" ? "bg-white/25" : "bg-brand/15 text-brand-dark"}`}>Save {threeMonth.discountPercent}%</span></>)}
         </div>
       </div>
-      <div className="grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {tiers.map((t) => <TierCard key={t.id} t={t} term={term} />)}
       </div>
       <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-brand/20 bg-mist px-6 py-5 text-center sm:flex-row sm:text-left">

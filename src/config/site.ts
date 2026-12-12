@@ -34,39 +34,16 @@ export type Tier = {
   features: string[];
   /** Shown with a cross, to make clear what a plan does NOT include. */
   excludes?: string[];
-  /** Advice-only plan: no custom program or meal plan is built. */
-  messagingOnly?: boolean;
   highlighted?: boolean;
   /** Optional scarcity label, e.g. 20 → "Only 20 spots remaining". Update by hand. */
   spotsRemaining?: number;
-  color: "blue" | "grey" | "gold" | "rainbow";
+  color: "grey" | "gold" | "rainbow";
   // Extra plan info (not currently shown on the cards).
   bestFor: string;
   details: { label: string; value: string }[];
 };
 
 export const tiers: Tier[] = [
-  {
-    id: "guidance",
-    color: "blue",
-    name: "Guidance",
-    priceCents: 7500,
-    interval: "month",
-    blurb: "A real coach in your pocket, for advice whenever you need it.",
-    bestFor: "People who follow their own plan but want a coach to ask anything, anytime.",
-    messagingOnly: true,
-    details: [
-      { label: "Support", value: "Message anytime on WhatsApp, replies within 24 hours" },
-      { label: "Your plan", value: "No custom program or meal plan; you keep your own and get advice on it" },
-    ],
-    features: [
-      "Message anytime on WhatsApp, replies within 24 hours",
-      "Ask anything: training, nutrition, form or mindset",
-      "Supplement questions and help: what to take, what to skip",
-      "Honest advice and answers from a real coach",
-    ],
-    excludes: ["Custom workout plan", "Custom meal plan", "Calls or check-ins"],
-  },
   {
     id: "starter",
     color: "grey",

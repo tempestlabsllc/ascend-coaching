@@ -230,8 +230,4 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 .facet-gold { background: linear-gradient(135deg, #8a5a00 0%, #d9a21b 20%, #fff2b0 38%, #e9b425 54%, #fff6cc 68%, #c48a0c 84%, #8a5a00 100%); background-size: 200% 200%; animation: flow 10s ease-in-out infinite alternate; }
 /* Elite: deep emerald */
 .facet-emerald { background: linear-gradient(135deg, #01241b 0%, #05553e 22%, #12b07c 42%, #7ef0c4 52%, #0b7a58 64%, #034532 82%, #01241b 100%); background-size: 200% 200%; animation: flow 9s ease-in-out infinite alternate; }
-/* Guidance: blue diamond */
-.facet-sapphire { background: linear-gradient(135deg, #0a2a5c 0%, #1456a8 22%, #3a9ad9 40%, #bfe6ff 51%, #2f86d0 62%, #0f4a94 82%, #0a2a5c 100%); background-size: 200% 200%; animation: flow 9s ease-in-out infinite alternate; }
-.tier-sapphire { background-image: linear-gradient(90deg, #0f3f80, #3a9ad9, #bfe6ff, #2f86d0, #1456a8, #7cc4f0, #0f3f80); background-size: 200% 100%; animation: flow 4.5s linear infinite; }
-.text-sapphire-shine { background-image: linear-gradient(90deg, #dff3ff, #ffffff, #9fd6f7, #e8f6ff); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 5s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .facet-silver, .tier-silver, .facet-gold, .facet-emerald, .facet-sapphire, .tier-sapphire, .text-sapphire-shine, .facet-glints i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .facet-silver, .tier-silver, .facet-gold, .facet-emerald, .facet-glints i { animation: none; } }
