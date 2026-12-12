@@ -5,7 +5,7 @@ import {
   stripe, getRevenue, getSubscriptions, getRecentPurchases, getPromoCodes, couponOf, describeCoupon,
   getClients, getChurn, getGuideSales,
 } from "@/admin/data";
-import { formatPrice, threeMonth, guides } from "@/config/site";
+import { formatPrice, threeMonth, guides, newClientDiscount } from "@/config/site";
 import { intakeQuestions, checkInQuestions } from "@/admin/questions";
 import { readRecords, storeConfigured, getResetAt, type Stored } from "@/store";
 import { cookies } from "next/headers";
@@ -410,6 +410,10 @@ async function Discounts(s: Stripe, { msg, err, edit }: Params) {
       <section id="discounts">
         <H2>Discount Codes</H2>
         <p className="mt-1 text-sm text-black/60">Customers type these at checkout. They work on every plan and guide.</p>
+        <p className="mt-3 rounded-xl border border-black/10 bg-card p-3 text-sm text-black/70">
+          <strong className="text-ink">New-client discount: {newClientDiscount.enabled ? `on, ${newClientDiscount.percent}% off the first month` : "off"}.</strong>{" "}
+          Applied automatically at checkout to anyone who has never had a coaching plan (no code needed). It shows in Stripe under Coupons as &ldquo;New client: {newClientDiscount.percent}% off first month&rdquo;. A new client can&apos;t add a code on top of it.
+        </p>
         {msg && <p className="mt-4 rounded-xl bg-green-50 p-3 text-sm text-green-800">{msg}</p>}
         {err && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}
 
