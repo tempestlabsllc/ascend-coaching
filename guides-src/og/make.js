@@ -33,11 +33,11 @@ body{width:1200px;height:630px;overflow:hidden;background:#05070a;font-family:He
 .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:46px}
 .mark{filter:drop-shadow(0 25px 50px rgba(255,255,255,0.12))}
 .w{position:relative}
-.halo{position:absolute;left:50%;top:-74px;width:300px;transform:translateX(-50%);filter:drop-shadow(0 0 12px rgba(255,255,255,.9)) drop-shadow(0 0 30px rgba(255,255,255,.6))}
+.halo{position:absolute;left:50%;top:-74px;width:300px;transform:translateX(-50%);filter:drop-shadow(0 0 12px rgba(255,230,160,.8)) drop-shadow(0 0 30px rgba(212,175,55,.5))}
 .rays{position:absolute;left:50%;top:-900px;width:1800px;height:1800px;margin-left:-900px;opacity:.5;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.14) 0deg 4deg,rgba(255,255,255,0) 4deg 11deg);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,transparent 60%)}
 .w{display:flex;flex-direction:column}
 .a{font-family:Bebas;font-size:212px;line-height:.78;letter-spacing:.03em;color:#fff;text-shadow:0 0 40px rgba(255,255,255,0.25)}
-.b{margin-top:22px;font-weight:800;font-size:34px;letter-spacing:.62em;color:#cfcfcf;padding-left:6px}
+.b{margin-top:22px;font-weight:800;font-size:34px;letter-spacing:.62em;color:#d4af37;padding-left:6px}
 .t{position:absolute;left:0;right:0;bottom:44px;text-align:center;color:rgba(255,255,255,.62);font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .t b{color:#cfcfcf;font-weight:800}
 </style></head><body><div class="wrap">
@@ -47,7 +47,7 @@ body{width:1200px;height:630px;overflow:hidden;background:#05070a;font-family:He
   return `<path d="M-20 ${y} C 360 ${y + 6}, 700 ${y - 60 - i * 6}, 960 ${y - 220 - i * 6} S 1180 ${y - 470}, 1240 ${y - 560}" fill="none" stroke="#ffffff" stroke-opacity="${0.12 + i * 0.02}" stroke-width="1.4"/>`;
 }).join("")}</svg>
 <div class="dots">${dots}</div>
-<div class="c"><div class="mark">${mark}</div><div class="w"><svg class="halo" viewBox="0 0 80 18"><defs><linearGradient id="hr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a9a9a"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#9a9a9a"/></linearGradient></defs><ellipse cx="40" cy="9" rx="31" ry="5" fill="none" stroke="url(#hr)" stroke-width="2.6"/></svg><div class="a">ASCEND</div><div class="b">COACHING</div></div></div>
+<div class="c"><div class="mark">${mark}</div><div class="w"><svg class="halo" viewBox="0 0 80 18"><defs><linearGradient id="hr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a1f"/><stop offset=".3" stop-color="#d4af37"/><stop offset=".5" stop-color="#fff6d6"/><stop offset=".7" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6a1f"/></linearGradient></defs><ellipse cx="40" cy="9" rx="31" ry="5" fill="none" stroke="url(#hr)" stroke-width="2.6"/></svg><div class="a">ASCEND</div><div class="b">COACHING</div></div></div>
 <div class="t">1:1 Online Coaching <b>·</b> ascendcoaching.pro</div>
 </div></body></html>`;
 

@@ -5,7 +5,6 @@ import HeroBackground from "@/components/HeroBackground";
 import FeatureGrid from "@/components/FeatureGrid";
 import Results from "@/components/Results";
 import CountUp from "@/components/CountUp";
-import { Halo } from "@/components/Logo";
 
 const steps = [
   { n: "01", t: "Pick Your Offer", d: "Choose the coaching plan that fits you and check out in a minute. I'll reach out within 24 hours to review everything." },
@@ -22,9 +21,6 @@ export default function Home() {
         <HeroBackground />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="text-center lg:text-left">
-            <div className="relative mx-auto mb-3 h-12 w-56 lg:mx-0">
-              <Halo className="hero-halo absolute left-1/2 top-0 w-56" />
-            </div>
             <span className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-white/70 px-4 py-1.5 text-sm font-semibold text-brand-dark shadow-sm backdrop-blur">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />

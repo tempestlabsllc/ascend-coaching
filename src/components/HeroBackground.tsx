@@ -1,6 +1,17 @@
-// Hero background: heavenly and calm. White light pours down from above in slow,
-// turning rays, and fine silver
+// Hero background: angelic and calm. Warm white light pours down from above in
+// slow, turning rays, gold halo rings float softly at different depths, and fine silver
 // lines rise gently to the right (a quiet nod to growth).
+
+import { Halo } from "./Logo";
+
+// Halo rings: position (% of the hero), width (px), tilt (deg), opacity, float delay (s).
+const rings = [
+  { left: 50, top: 6, w: 680, tilt: 0, o: 0.5, d: 0, cls: "" },
+  { left: 82, top: 16, w: 280, tilt: -9, o: 0.75, d: -2, cls: "" },
+  { left: 4, top: 93, w: 220, tilt: -6, o: 0.5, d: -1, cls: "hidden md:block" },
+  { left: 90, top: 80, w: 170, tilt: 10, o: 0.6, d: -3, cls: "" },
+  { left: 46, top: 90, w: 130, tilt: -4, o: 0.45, d: -5, cls: "hidden md:block" },
+];
 
 export default function HeroBackground() {
   const lines = Array.from({ length: 9 }, (_, i) => {
@@ -12,6 +23,11 @@ export default function HeroBackground() {
       <div className="heaven-sky" />
       <div className="heaven-rays" />
       <div className="heaven-light" />
+      {rings.map((r, i) => (
+        <div key={i} className={`hero-ring ${r.cls}`} style={{ left: `${r.left}%`, top: `${r.top}%`, width: r.w, opacity: r.o, transform: `translate(-50%, -50%) rotate(${r.tilt}deg)` }}>
+          <Halo className="w-full" style={{ animationDelay: `${r.d}s` }} />
+        </div>
+      ))}
 
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" className="hero-lines absolute inset-0 h-full w-full">
         <defs>
