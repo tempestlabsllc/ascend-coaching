@@ -5,6 +5,7 @@ import HeroBackground from "@/components/HeroBackground";
 import FeatureGrid from "@/components/FeatureGrid";
 import Results from "@/components/Results";
 import CountUp from "@/components/CountUp";
+import GlowHalo from "@/components/GlowHalo";
 
 const steps = [
   { n: "01", t: "Pick Your Offer", d: "Choose the coaching plan that fits you and check out in a minute. I'll reach out within 24 hours to review everything." },
@@ -28,7 +29,10 @@ export default function Home() {
               </span>
               {site.name} · 1:1 online coaching
             </span>
-            <h1 className="mt-7 text-5xl font-black uppercase leading-[0.92] tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]">
+            <div className="relative mx-auto mt-4 h-[82px] w-[300px] sm:h-[104px] sm:w-[380px] lg:ml-[85px]">
+              <GlowHalo className="absolute inset-0 h-full w-full" />
+            </div>
+            <h1 className="mt-1 text-5xl font-black uppercase leading-[0.92] tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]">
               Start your <span className="text-shimmer">ascension</span> today
             </h1>
             <p className="mx-auto mt-7 max-w-xl text-lg text-black/70 lg:mx-0">

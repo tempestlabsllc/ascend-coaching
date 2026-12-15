@@ -1,17 +1,6 @@
 // Hero background: angelic and soft. A warm cream sky with light pouring down from
-// above, two 3D champagne rings meeting in an infinity loop, turning slowly in the light, and soft
+// above, and soft
 // pools of white light that fade into the page.
-
-export function Rings3D({ className = "" }: { className?: string }) {
-  return (
-    <div className={`rings3d-stage ${className}`} aria-hidden>
-      <div className="rings3d">
-        <span className="ring3d ring3d-a" />
-        <span className="ring3d ring3d-c" />
-      </div>
-    </div>
-  );
-}
 
 export default function HeroBackground() {
   return (
@@ -23,8 +12,6 @@ export default function HeroBackground() {
       {/* soft light pools and a glow the page rises out of */}
       <div className="heaven-pool heaven-pool-1" />
       <div className="heaven-pool heaven-pool-2" />
-
-      <Rings3D className="hero-rings" />
 
       <div className="heaven-floor" />
     </div>
