@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section data-spot className="relative flex min-h-[92vh] items-center overflow-hidden bg-white">
+      <section data-spot className="relative flex min-h-[92vh] items-center overflow-hidden bg-paper">
         <HeroBackground />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="text-center lg:text-left">
@@ -55,8 +55,8 @@ export default function Home() {
 
           {/* Plan preview card (illustrative) */}
           <div aria-hidden className="relative mx-auto hidden w-full max-w-sm lg:block">
-            <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-[#cfcfcf]/40 to-brand/20 blur-2xl" />
-            <div className="hero-float relative rounded-3xl border border-white/80 bg-white p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.303)] backdrop-blur-xl">
+            <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-[#e9dcc0]/60 to-white/40 blur-2xl" />
+            <div className="hero-float relative rounded-3xl border border-white/80 bg-white p-6 shadow-[0_30px_80px_-30px_rgba(120,95,50,0.35)] backdrop-blur-xl">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-brand">Your plan</p>
@@ -82,7 +82,7 @@ export default function Home() {
               <p className="text-xs text-black/50">Message from your coach</p>
               <p className="text-sm font-bold">&ldquo;Great week. Adding weight Monday.&rdquo;</p>
             </div>
-            <div className="chip-float absolute -right-8 -top-8 rounded-2xl bg-[#cfcfcf] px-4 py-2.5 text-ink shadow-xl" style={{ animationDelay: "-1s" }}>
+            <div className="chip-float absolute -right-8 -top-8 rounded-2xl border border-black/10 bg-white px-4 py-2.5 text-ink shadow-xl" style={{ animationDelay: "-1s" }}>
               <p className="text-[11px] font-bold uppercase tracking-wider text-ink/60">Squat</p>
               <p className="text-lg font-black leading-none">+40 lbs</p>
             </div>
@@ -100,7 +100,7 @@ export default function Home() {
           {[0, 1].map((k) => (
             <div key={k} className="flex shrink-0 items-center gap-10 pr-10 text-lg font-black uppercase tracking-widest">
               {["Build muscle", "Get stronger", "Body recomposition", "Reach new goals", "Custom meal plans", "1:1 coaching", "Progress check-ins", "Lose body fat"].map((t) => (
-                <span key={t} className="flex items-center gap-10">{t}<span className="text-[#cfcfcf]">✦</span></span>
+                <span key={t} className="flex items-center gap-10">{t}<span className="text-[#e9dcc0]">✦</span></span>
               ))}
             </div>
           ))}

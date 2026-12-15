@@ -43,17 +43,17 @@ export function LogoMark({ className = "h-10 w-10", live = true }: { className?:
   );
 }
 
-// Halo: a thin gold ring with a soft white glow.
+// Halo: a thin champagne ring with a soft white glow.
 export function Halo({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <svg viewBox="0 0 80 18" className={`halo ${className}`} style={style} aria-hidden>
       <defs>
         <linearGradient id="haloRing" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#8a6a1f" />
-          <stop offset=".3" stopColor="#d4af37" />
-          <stop offset=".5" stopColor="#fff6d6" />
-          <stop offset=".7" stopColor="#d4af37" />
-          <stop offset="1" stopColor="#8a6a1f" />
+          <stop offset="0" stopColor="#a8916a" />
+          <stop offset=".3" stopColor="#d9c7a0" />
+          <stop offset=".5" stopColor="#ffffff" />
+          <stop offset=".7" stopColor="#d9c7a0" />
+          <stop offset="1" stopColor="#a8916a" />
         </linearGradient>
         <radialGradient id="haloGlow" cx=".5" cy=".5" r=".5">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
@@ -62,7 +62,7 @@ export function Halo({ className = "", style }: { className?: string; style?: Re
         </radialGradient>
       </defs>
       <ellipse cx="40" cy="9" rx="38" ry="7.5" fill="url(#haloGlow)" />
-      <ellipse cx="40" cy="9" rx="31" ry="5" fill="none" stroke="url(#haloRing)" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+      <ellipse cx="40" cy="9" rx="31" ry="5" fill="none" stroke="url(#haloRing)" strokeWidth="2.2" vectorEffect="non-scaling-stroke" />
       <ellipse cx="40" cy="8.4" rx="31" ry="5" fill="none" stroke="#ffffff" strokeOpacity=".85" strokeWidth="1" vectorEffect="non-scaling-stroke" />
     </svg>
   );

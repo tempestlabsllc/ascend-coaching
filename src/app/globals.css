@@ -232,33 +232,42 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 .facet-emerald { background: linear-gradient(135deg, #01241b 0%, #05553e 22%, #12b07c 42%, #7ef0c4 52%, #0b7a58 64%, #034532 82%, #01241b 100%); background-size: 200% 200%; animation: flow 9s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .facet-silver, .tier-silver, .facet-gold, .facet-emerald, .facet-glints i { animation: none; } }
 
-/* ==== Angelic white, black & gold theme ==== */
-@theme { --color-gold: #c9a23a; --color-gold-light: #f3e3b0; }
-/* Gold halo rings (hero background) float slowly and glow */
-.halo { overflow: visible; filter: drop-shadow(0 0 6px rgba(255,255,255,1)) drop-shadow(0 0 14px rgba(212,175,55,.35)); animation: ring-float 8s ease-in-out infinite; }
+/* ==== Angelic cream theme ==== */
+@theme { --color-paper: #fdfaf4; --color-card: #faf5ea; --color-mist: #f4ede0; --color-cream: #f6efe1; --color-gold: #b9a274; --color-champagne: #e9dcc0; }
+body { background: var(--color-paper); }
+
+/* Halo rings: pale champagne, float slowly with a soft white glow */
+.halo { overflow: visible; filter: drop-shadow(0 0 8px rgba(255,255,255,1)) drop-shadow(0 0 16px rgba(233,220,192,.6)); animation: ring-float 9s ease-in-out infinite; }
 @keyframes ring-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .hero-ring { position: absolute; }
 
-/* Hero: warm ivory sky at the edges, golden-white light pouring from above */
-.heaven-sky { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 80% at 50% -10%, #ffffff 0%, #fffdf7 35%, #f4f0e6 70%, #e9e3d4 100%); }
-.heaven-rays { position: absolute; left: 50%; top: -620px; width: 1600px; height: 1600px; margin-left: -800px;
-  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,250,232,1) 0deg 4deg, rgba(255,250,232,0) 4deg 11deg);
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.6) 30%, transparent 62%); mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.6) 30%, transparent 62%);
-  animation: rays-spin 140s linear infinite; }
-.heaven-light { position: absolute; left: 50%; top: -340px; width: 1100px; height: 760px; margin-left: -550px; border-radius: 9999px;
-  background: radial-gradient(ellipse at center, rgba(255,255,255,1) 0%, rgba(255,251,238,.85) 35%, rgba(255,251,238,0) 70%); }
-@media (prefers-reduced-motion: reduce) { .halo, .heaven-rays { animation: none; } }
+/* Hero sky: warm cream at the edges, soft white light from above */
+.heaven-sky { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 70% 60% at 50% -5%, #ffffff 0%, rgba(255,255,255,.9) 30%, rgba(255,255,255,0) 70%),
+  linear-gradient(180deg, #fbf6ec 0%, #f6eedf 55%, #f3e9d6 100%); }
+.heaven-rays { position: absolute; left: 50%; top: -660px; width: 1700px; height: 1700px; margin-left: -850px; opacity: .55;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,1) 0deg 3deg, rgba(255,255,255,0) 3deg 12deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.5) 28%, transparent 58%); mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.5) 28%, transparent 58%);
+  animation: rays-spin 160s linear infinite; }
+.heaven-light { position: absolute; left: 50%; top: -360px; width: 1200px; height: 780px; margin-left: -600px; border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,1) 0%, rgba(255,253,248,.8) 35%, rgba(255,253,248,0) 70%); }
+.heaven-cloud { position: absolute; left: 0; filter: blur(10px); animation: sky-drift linear infinite; will-change: transform; }
+.cloud-bank { position: absolute; left: 0; right: 0; bottom: 0; height: 180px; filter: blur(3px) drop-shadow(0 -8px 24px rgba(160,135,90,.06)); }
+.cloud-bank::after { content: ""; position: absolute; inset: auto 0 0 0; height: 70px; background: linear-gradient(180deg, rgba(253,250,244,0), var(--color-paper)); }
+@media (max-width: 640px) { .cloud-bank { height: 110px; transform: scale(.6); transform-origin: bottom; } }
+@media (prefers-reduced-motion: reduce) { .halo, .heaven-rays, .heaven-cloud { animation: none; } }
 
-/* Shimmering gold headline word */
-.text-shimmer { background-image: linear-gradient(90deg, #7a5a14, #c9a23a, #f6e7b4, #c9a23a, #7a5a14); }
+/* Headline word: soft champagne shimmer */
+.text-shimmer { background-image: linear-gradient(90deg, #8c7349, #c2a873, #efe2c4, #c2a873, #8c7349); }
 
-/* Site-wide background: warm white light from above, soft ivory depth below */
-.page-bg { background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, #f1ece0 calc(var(--sp, 0) * 100%), #fffdf8) 100%); }
+/* Site-wide background: cream with soft white light that drifts as you scroll */
+.page-bg { background: linear-gradient(180deg, #fdfaf4 0%, color-mix(in srgb, #f5ecdb calc(var(--sp, 0) * 100%), #fdfaf4) 100%); }
 .page-glow-1 { background: radial-gradient(circle, rgba(255,255,255,1), rgba(255,255,255,0) 62%); }
-.page-glow-2 { background: radial-gradient(circle, rgba(212,175,55,.1), rgba(212,175,55,0) 62%); }
-.page-glow-3 { background: radial-gradient(circle, rgba(255,252,240,.95), rgba(255,252,240,0) 60%); }
-/* Floating light motes: white cores with a soft gold aura */
-.page-particle { background: radial-gradient(circle, #ffffff 0%, #fffaf0 35%, rgba(212,175,55,.75) 62%, rgba(212,175,55,0) 100%);
-  box-shadow: 0 0 12px 3px rgba(255,236,170,.75); }
-.page-particle.deep { background: radial-gradient(circle, #fff8e1 0%, rgba(201,162,58,.85) 50%, rgba(201,162,58,0) 100%); box-shadow: 0 0 10px 2px rgba(201,162,58,.35); }
-.scroll-bar { background: linear-gradient(90deg, #7a5a14, #d4af37, #f6e7b4); box-shadow: 0 0 8px rgba(212,175,55,.5); }
+.page-glow-2 { background: radial-gradient(circle, rgba(233,220,192,.35), rgba(233,220,192,0) 62%); }
+.page-glow-3 { background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 60%); }
+/* Floating light motes: white with a faint cream aura */
+.page-particle { background: radial-gradient(circle, #ffffff 0%, #ffffff 40%, rgba(233,220,192,.8) 65%, rgba(233,220,192,0) 100%);
+  box-shadow: 0 0 12px 3px rgba(255,255,255,.95), 0 0 4px 1px rgba(185,162,116,.25); }
+.page-particle.deep { background: radial-gradient(circle, #ffffff 0%, rgba(214,196,158,.8) 50%, rgba(214,196,158,0) 100%); box-shadow: 0 0 10px 2px rgba(185,162,116,.25); }
+.scroll-bar { background: linear-gradient(90deg, #b9a274, #e9dcc0, #ffffff); box-shadow: 0 0 8px rgba(185,162,116,.4); }
+.lift:hover { box-shadow: 0 24px 50px -20px rgba(120,95,50,.28); }
