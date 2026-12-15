@@ -236,10 +236,22 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 @theme { --color-paper: #fdfaf4; --color-card: #faf5ea; --color-mist: #f4ede0; --color-cream: #f6efe1; --color-gold: #b9a274; --color-champagne: #e9dcc0; }
 body { background: var(--color-paper); }
 
-/* Halo rings: pale champagne, float slowly with a soft white glow */
-.halo { overflow: visible; filter: drop-shadow(0 0 8px rgba(255,255,255,1)) drop-shadow(0 0 16px rgba(233,220,192,.6)); animation: ring-float 9s ease-in-out infinite; }
-@keyframes ring-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-.hero-ring { position: absolute; }
+/* 3D interlocking rings: three champagne metal rings linked in a chain, rocking slowly in 3D.
+   Each ring is a flat band in its own plane; the browser sorts the planes so they truly interlock. */
+.rings3d-stage { --r: 130px; --band: 18px; position: absolute; width: calc(var(--r) * 6); height: calc(var(--r) * 3); perspective: 1400px; }
+.rings3d { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; animation: rings-rock 18s ease-in-out infinite alternate; }
+.ring3d { position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%;
+  background: conic-gradient(from 210deg, #fffdf7, #e9dcc0, #b9a274, #8f7a52, #d6c49c, #ffffff, #e2d2ad, #a8916a, #f3e8cf, #fffdf7);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--band)), #000 calc(100% - var(--band) + 1px), #000 calc(100% - 1px), transparent);
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--band)), #000 calc(100% - var(--band) + 1px), #000 calc(100% - 1px), transparent);
+  backface-visibility: visible; }
+.ring3d-a { transform: translateX(calc(var(--r) * -1.55)); }
+.ring3d-b { transform: rotateX(90deg); }
+.ring3d-c { transform: translateX(calc(var(--r) * 1.55)); }
+@keyframes rings-rock { from { transform: rotateX(-22deg) rotateY(-28deg) rotateZ(-4deg); } to { transform: rotateX(-12deg) rotateY(28deg) rotateZ(4deg); } }
+.hero-rings { --r: 120px; left: 66%; top: -1%; margin-left: calc(var(--r) * -3); opacity: .75; filter: drop-shadow(0 18px 28px rgba(120,95,50,.18)) drop-shadow(0 0 18px rgba(255,255,255,.9)); }
+@media (max-width: 1023px) { .hero-rings { --r: 90px; --band: 13px; top: 0; opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .rings3d { animation: none; transform: rotateX(-18deg) rotateY(-14deg); } }
 
 /* Hero sky: warm cream at the edges, soft white light from above */
 .heaven-sky { position: absolute; inset: 0; background:
@@ -255,7 +267,7 @@ body { background: var(--color-paper); }
 .heaven-pool-1 { width: 760px; height: 520px; left: -220px; top: 30%; background: radial-gradient(ellipse at center, rgba(255,255,255,.9), rgba(255,255,255,0) 65%); animation: glowA 26s ease-in-out infinite alternate; }
 .heaven-pool-2 { width: 820px; height: 560px; right: -260px; top: 10%; background: radial-gradient(ellipse at center, rgba(255,255,255,.85), rgba(255,255,255,0) 65%); animation: glowB 30s ease-in-out infinite alternate; }
 .heaven-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, rgba(253,250,244,0), var(--color-paper) 85%); }
-@media (prefers-reduced-motion: reduce) { .halo, .heaven-rays, .heaven-pool { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .heaven-rays, .heaven-pool { animation: none; } }
 
 /* Headline word: soft champagne shimmer */
 .text-shimmer { background-image: linear-gradient(90deg, #8c7349, #c2a873, #efe2c4, #c2a873, #8c7349); }

@@ -1,6 +1,6 @@
 // Ascend Coaching logo: a black "rank up" badge whose three white chevrons light
 // up bottom to top on a loop (a live, levelling-up mark), plus the ASCEND
-// wordmark set in Bebas Neue. Halo is the gold ring used in the hero background.
+// wordmark set in Bebas Neue.
 export function LogoMark({ className = "h-10 w-10", live = true }: { className?: string; live?: boolean }) {
   const chev = ["M13 37 L24 29 L35 37", "M13 28.5 L24 20.5 L35 28.5", "M13 20 L24 11 L35 20"];
   return (
@@ -39,31 +39,6 @@ export function LogoMark({ className = "h-10 w-10", live = true }: { className?:
           filter="url(#chevGlow)"
         />
       ))}
-    </svg>
-  );
-}
-
-// Halo: a thin champagne ring with a soft white glow.
-export function Halo({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
-  return (
-    <svg viewBox="0 0 80 18" className={`halo ${className}`} style={style} aria-hidden>
-      <defs>
-        <linearGradient id="haloRing" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#a8916a" />
-          <stop offset=".3" stopColor="#d9c7a0" />
-          <stop offset=".5" stopColor="#ffffff" />
-          <stop offset=".7" stopColor="#d9c7a0" />
-          <stop offset="1" stopColor="#a8916a" />
-        </linearGradient>
-        <radialGradient id="haloGlow" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset=".6" stopColor="#ffffff" stopOpacity=".9" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <ellipse cx="40" cy="9" rx="38" ry="7.5" fill="url(#haloGlow)" />
-      <ellipse cx="40" cy="9" rx="31" ry="5" fill="none" stroke="url(#haloRing)" strokeWidth="2.2" vectorEffect="non-scaling-stroke" />
-      <ellipse cx="40" cy="8.4" rx="31" ry="5" fill="none" stroke="#ffffff" strokeOpacity=".85" strokeWidth="1" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

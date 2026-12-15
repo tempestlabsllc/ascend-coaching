@@ -4,6 +4,7 @@ const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..", "..");
+const rings = fs.readFileSync(path.join(__dirname, "..", "rings", "rings.png")).toString("base64");
 
 const vial = `<svg viewBox="0 0 200 260" width="300"><defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfcfcf"/><stop offset="1" stop-color="#111111"/></linearGradient></defs>
 <rect x="62" y="10" width="76" height="34" rx="6" fill="#16181d"/><rect x="70" y="44" width="60" height="16" fill="#d6d6d6"/>
@@ -31,7 +32,7 @@ const thumbs = [
   { id: "first-90-days", tag: "For beginners", title: "Your First <span>90 Days</span>", sub: "From zero to results: what to lift, eat & do", art: `<div class="art">${ring}</div>` },
 ];
 
-const css = `.ring{position:absolute;overflow:visible;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px rgba(233,220,192,.6))}
+const css = `.rings{position:absolute;left:30px;bottom:-70px;width:360px;opacity:.6}
 .rays{position:absolute;left:30%;top:-900px;width:1800px;height:1800px;margin-left:-900px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,250,232,1) 0deg 4deg,rgba(255,250,232,0) 4deg 11deg);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,rgba(0,0,0,.5) 30%,transparent 60%)}
 *{box-sizing:border-box;margin:0}body{width:1200px;height:675px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#16181d;overflow:hidden}
 .t{position:relative;width:1200px;height:675px;background:linear-gradient(135deg,#ffffff 0%,#fbf6ec 55%,#f1e7d3 100%);display:flex;align-items:center;padding:0 64px;gap:48px;overflow:hidden}
@@ -61,7 +62,7 @@ h1{margin-top:22px;font-size:84px;line-height:.95;font-weight:900;text-transform
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 675 } });
   for (const t of thumbs) {
-    await p.setContent(`<!doctype html><html><head><style>${css}</style></head><body><div class="t ${t.bg||""}"><div class="rays"></div><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8916a"/><stop offset=".3" stop-color="#d9c7a0"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".7" stop-color="#d9c7a0"/><stop offset="1" stop-color="#a8916a"/></linearGradient></defs></svg><svg class="ring" style="left:20px;top:-30px;width:560px;transform:rotate(-3deg);opacity:0.5" viewBox="0 0 80 18" aria-hidden="true"><ellipse cx="40" cy="9" rx="31" ry="5" fill="none" stroke="url(#goldRing)" stroke-width="3" vector-effect="non-scaling-stroke"/><ellipse cx="40" cy="8.4" rx="31" ry="5" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><svg class="ring" style="left:300px;top:560px;width:300px;transform:rotate(6deg);opacity:0.6" viewBox="0 0 80 18" aria-hidden="true"><ellipse cx="40" cy="9" rx="31" ry="5" fill="none" stroke="url(#goldRing)" stroke-width="3" vector-effect="non-scaling-stroke"/><ellipse cx="40" cy="8.4" rx="31" ry="5" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><svg class="ring" style="left:-60px;top:600px;width:200px;transform:rotate(-8deg);opacity:0.5" viewBox="0 0 80 18" aria-hidden="true"><ellipse cx="40" cy="9" rx="31" ry="5" fill="none" stroke="url(#goldRing)" stroke-width="3" vector-effect="non-scaling-stroke"/><ellipse cx="40" cy="8.4" rx="31" ry="5" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="txt"><div class="brand">Ascend Coaching</div><div class="tag">${t.tag}</div><h1>${t.title}</h1><p class="sub">${t.sub}</p></div><div class="side">${t.art}</div></div></body></html>`);
+    await p.setContent(`<!doctype html><html><head><style>${css}</style></head><body><div class="t ${t.bg||""}"><div class="rays"></div><img class="rings" src="data:image/png;base64,${rings}"><div class="txt"><div class="brand">Ascend Coaching</div><div class="tag">${t.tag}</div><h1>${t.title}</h1><p class="sub">${t.sub}</p></div><div class="side">${t.art}</div></div></body></html>`);
     await p.screenshot({ path: path.join(root, "public/guides", `${t.id}.jpg`), type: "jpeg", quality: 85 });
   }
   await b.close();

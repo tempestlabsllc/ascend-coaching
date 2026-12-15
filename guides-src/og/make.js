@@ -33,7 +33,6 @@ body{width:1200px;height:630px;overflow:hidden;background:#05070a;font-family:He
 .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:46px}
 .mark{filter:drop-shadow(0 25px 50px rgba(255,255,255,0.12))}
 .w{position:relative}
-.halo{position:absolute;left:50%;top:-74px;width:300px;transform:translateX(-50%);filter:drop-shadow(0 0 12px rgba(255,245,225,.8)) drop-shadow(0 0 30px rgba(233,220,192,.5))}
 .rays{position:absolute;left:50%;top:-900px;width:1800px;height:1800px;margin-left:-900px;opacity:.5;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.14) 0deg 4deg,rgba(255,255,255,0) 4deg 11deg);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,transparent 60%)}
 .w{display:flex;flex-direction:column}
 .a{font-family:Bebas;font-size:212px;line-height:.78;letter-spacing:.03em;color:#fff;text-shadow:0 0 40px rgba(255,255,255,0.25)}
@@ -47,7 +46,7 @@ body{width:1200px;height:630px;overflow:hidden;background:#05070a;font-family:He
   return `<path d="M-20 ${y} C 360 ${y + 6}, 700 ${y - 60 - i * 6}, 960 ${y - 220 - i * 6} S 1180 ${y - 470}, 1240 ${y - 560}" fill="none" stroke="#ffffff" stroke-opacity="${0.12 + i * 0.02}" stroke-width="1.4"/>`;
 }).join("")}</svg>
 <div class="dots">${dots}</div>
-<div class="c"><div class="mark">${mark}</div><div class="w"><svg class="halo" viewBox="0 0 80 18"><defs><linearGradient id="hr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8916a"/><stop offset=".3" stop-color="#d9c7a0"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".7" stop-color="#d9c7a0"/><stop offset="1" stop-color="#a8916a"/></linearGradient></defs><ellipse cx="40" cy="9" rx="31" ry="5" fill="none" stroke="url(#hr)" stroke-width="2.6"/></svg><div class="a">ASCEND</div><div class="b">COACHING</div></div></div>
+<div class="c"><div class="mark">${mark}</div><div class="w"><div class="a">ASCEND</div><div class="b">COACHING</div></div></div>
 <div class="t">1:1 Online Coaching <b>·</b> ascendcoaching.pro</div>
 </div></body></html>`;
 
