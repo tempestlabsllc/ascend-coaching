@@ -35,7 +35,7 @@ export default function EliteUnlock({ unlocked, notice }: { unlocked: boolean; n
           <button className="btn-primary px-5 py-2 text-sm" disabled={status === "sending"}>{status === "sending" ? "…" : "Send Link"}</button>
         </div>
       )}
-      {msg && <p className={`text-sm sm:basis-full ${status === "sent" ? "text-[#89cff0]" : "text-[#ff8a98]"}`}>{msg}</p>}
+      {msg && <p className={`text-sm sm:basis-full ${status === "sent" ? "text-[#cfcfcf]" : "text-[#ff8a98]"}`}>{msg}</p>}
     </form>
   );
 }
@@ -50,7 +50,7 @@ export function EliteAutoUnlock({ sessionId }: { sessionId: string }) {
   }, [sessionId]);
   return (
     <div className="mx-auto mt-4 max-w-lg rounded-2xl bg-ink p-5 text-left text-white">
-      <p className="text-xs font-bold uppercase tracking-widest text-[#89cff0]">Elite Perk</p>
+      <p className="text-xs font-bold uppercase tracking-widest text-[#cfcfcf]">Elite Perk</p>
       <p className="mt-1 text-lg font-bold">
         {state === "working" ? "Unlocking all guides…" : state === "done" ? "All guides are unlocked for you." : "Your guides are almost ready."}
       </p>
@@ -59,7 +59,7 @@ export function EliteAutoUnlock({ sessionId }: { sessionId: string }) {
           ? "Use the sign-in link in your welcome email, or enter your checkout email on the Guides page."
           : "Every guide is free while your Elite membership is active, including new ones. On another device, use the sign-in link in your welcome email."}
       </p>
-      <a href="/shop" className="mt-3 inline-block text-sm font-bold text-[#89cff0] underline">Go to the Guides</a>
+      <a href="/shop" className="mt-3 inline-block text-sm font-bold text-[#cfcfcf] underline">Go to the Guides</a>
     </div>
   );
 }

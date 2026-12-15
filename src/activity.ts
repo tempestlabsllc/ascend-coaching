@@ -14,6 +14,6 @@ export async function logActivity(type: ActivityType, title: string, detail: str
     const to = alertRecipients();
     const link = `${site.url}${opts.link ?? "/admin?tab=activity"}`;
     await sendEmail(to, `🔔 ${title}`, emailLayout(title, `<p style="margin:0 0 14px">${esc(detail)}</p>
-<p><a href="${link}" style="display:inline-block;background:#3a9ad9;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px">Open admin</a></p>`)).catch(() => false);
+<p><a href="${link}" style="display:inline-block;background:#111111;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px">Open admin</a></p>`)).catch(() => false);
   }
 }

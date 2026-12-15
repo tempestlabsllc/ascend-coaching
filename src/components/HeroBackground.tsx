@@ -1,5 +1,6 @@
-// Hero background: soft and subtle. White, with slow-drifting baby-blue light
-// and a set of fine lines that gently rise to the right (a quiet nod to growth).
+// Hero background: heavenly and calm. White light pours down from above in slow,
+// turning rays, and fine silver
+// lines rise gently to the right (a quiet nod to growth).
 
 export default function HeroBackground() {
   const lines = Array.from({ length: 9 }, (_, i) => {
@@ -8,16 +9,16 @@ export default function HeroBackground() {
   });
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden bg-white">
-      <div className="aura aura-1" />
-      <div className="aura aura-2" />
-      <div className="aura aura-3" />
+      <div className="heaven-sky" />
+      <div className="heaven-rays" />
+      <div className="heaven-light" />
 
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" className="hero-lines absolute inset-0 h-full w-full">
         <defs>
           <linearGradient id="lineFade" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#3a9ad9" stopOpacity="0" />
-            <stop offset="0.45" stopColor="#3a9ad9" stopOpacity="0.22" />
-            <stop offset="1" stopColor="#3a9ad9" stopOpacity="0.35" />
+            <stop offset="0" stopColor="#111111" stopOpacity="0" />
+            <stop offset="0.45" stopColor="#111111" stopOpacity="0.1" />
+            <stop offset="1" stopColor="#111111" stopOpacity="0.18" />
           </linearGradient>
         </defs>
         {lines.map((d, i) => (
@@ -25,7 +26,7 @@ export default function HeroBackground() {
         ))}
       </svg>
 
-      {/* soft grain-free fade so the bottom meets the page cleanly */}
+      {/* soft fade so the bottom meets the page cleanly */}
       <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
     </div>
   );

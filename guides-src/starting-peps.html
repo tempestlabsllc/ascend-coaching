@@ -6,7 +6,7 @@
 <style>
   @page { size: Letter; margin: 0.7in 0.75in 0.8in; }
   @page :first { margin: 0; }
-  :root { --ruby: #3a9ad9; --ruby-dark: #2378b5; --ink: #16181d; --muted: #5b5f66; --line: #e7e2e4; --mist: #e6f4fc; }
+  :root { --ruby: #111111; --ruby-dark: #2b2b2b; --ink: #16181d; --muted: #5b5f66; --line: #e7e2e4; --mist: #f1f1f1; }
   * { box-sizing: border-box; }
   body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); font-size: 11pt; line-height: 1.55; margin: 0; }
   h1, h2, h3 { line-height: 1.15; margin: 0; }
@@ -20,9 +20,9 @@
   .rule { height: 3px; width: 56px; background: var(--ruby); border-radius: 2px; margin: 8pt 0 14pt; }
 
   /* cover */
-  .cover { height: 11in; padding: 0.9in 0.85in; background: linear-gradient(160deg, #ffffff 0%, #f1f9fe 55%, #d8eefb 100%); color: #16181d; position: relative; overflow: hidden; }
-  .cover .glow { position: absolute; width: 7in; height: 7in; border-radius: 50%; background: radial-gradient(circle, rgba(137,207,240,.6), rgba(137,207,240,0) 65%); top: -2in; right: -2.2in; }
-  .cover .glow2 { position: absolute; width: 6in; height: 6in; border-radius: 50%; background: radial-gradient(circle, rgba(58,154,217,.3), rgba(58,154,217,0) 65%); bottom: -2.5in; left: -2in; }
+  .cover { height: 11in; padding: 0.9in 0.85in; background: linear-gradient(160deg, #ffffff 0%, #f7f7f7 55%, #e4e4e4 100%); color: #16181d; position: relative; overflow: hidden; }
+  .cover .glow { position: absolute; width: 7in; height: 7in; border-radius: 50%; background: radial-gradient(circle, rgba(170,170,170,0.6), rgba(170,170,170,0.0) 65%); top: -2in; right: -2.2in; }
+  .cover .glow2 { position: absolute; width: 6in; height: 6in; border-radius: 50%; background: radial-gradient(circle, rgba(0,0,0,0.165), rgba(0,0,0,0.0) 65%); bottom: -2.5in; left: -2in; }
   .cover .brand { position: relative; font-weight: 800; color: var(--ruby); font-size: 14pt; letter-spacing: 0.02em; }
   .cover h1 { position: relative; margin-top: 2.3in; font-size: 44pt; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.98; }
   .cover h1 span { color: var(--ruby); }
@@ -41,14 +41,14 @@
   .card p { font-size: 9.5pt; color: var(--muted); margin: 0; }
   .chain { display: flex; align-items: center; gap: 5pt; margin: 10pt 0 4pt; flex-wrap: wrap; }
   .aa { width: 22pt; height: 22pt; border-radius: 50%; background: var(--ruby); color: #fff; font-size: 7.5pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  .aa.alt { background: #89cff0; }
+  .aa.alt { background: #cfcfcf; }
   .bond { width: 8pt; height: 2px; background: var(--ink); }
   .caption { font-size: 9pt; color: var(--muted); }
   ul.clean { padding-left: 0; list-style: none; margin: 6pt 0 10pt; }
   ul.clean li { position: relative; padding-left: 16pt; margin-bottom: 5pt; }
   ul.clean li::before { content: ""; position: absolute; left: 2pt; top: 6.5pt; width: 6pt; height: 6pt; border-radius: 50%; background: var(--ruby); }
   table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 8pt 0; }
-  th { text-align: left; background: #2378b5; color: #fff; padding: 6pt 7pt; font-weight: 700; }
+  th { text-align: left; background: #2b2b2b; color: #fff; padding: 6pt 7pt; font-weight: 700; }
   td { padding: 4.5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top; }
   tr:nth-child(even) td { background: #faf8f9; }
   .pill { display: inline-block; border-radius: 999px; padding: 1pt 7pt; font-size: 8pt; font-weight: 700; white-space: nowrap; }
@@ -62,7 +62,7 @@
   .timeline b { display: block; font-size: 9.5pt; color: var(--ruby-dark); }
   .sources { font-size: 8.5pt; color: var(--muted); }
   .sources li { margin-bottom: 4pt; word-break: break-word; }
-  .end { margin-top: 18pt; background: linear-gradient(135deg, #3a9ad9, #2378b5); color: #fff; border-radius: 12px; padding: 16pt 18pt; }
+  .end { margin-top: 18pt; background: linear-gradient(135deg, #111111, #2b2b2b); color: #fff; border-radius: 12px; padding: 16pt 18pt; }
   .end h3 { margin: 0 0 4pt; color: #fff; }
   .end p { color: rgba(255,255,255,.9); margin: 0; }
   .end b { color: #fff; }
@@ -78,17 +78,30 @@
   .tl .code small { display: block; font-size: 6.5pt; font-weight: 700; letter-spacing: .14em; opacity: .85; }
   .tl p { margin: 0; font-size: 9.5pt; }
   .ch1 h3 { margin: 9pt 0 3pt; } .ch1 .grid3 { margin: 6pt 0; } .ch1 .callout { margin: 8pt 0; padding: 8pt 12pt; } .ch1 p { margin-bottom: 6pt; } .ch1 .lead { margin-bottom: 8pt; }
+
+  /* Heavenly white & black cover */
+  .cover { background: radial-gradient(ellipse 95% 70% at 50% -8%, #ffffff 0%, #ffffff 38%, #f0f0f0 70%, #e2e2e2 100%) !important; }
+  .cover .glow { background: radial-gradient(circle, rgba(255,255,255,1), rgba(255,255,255,0) 65%) !important; }
+  .cover .glow2 { background: radial-gradient(circle, rgba(0,0,0,.07), rgba(0,0,0,0) 65%) !important; }
+  .cover .rays { position: absolute; left: 50%; top: -6in; width: 14in; height: 14in; margin-left: -7in;
+    background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,1) 0deg 4deg, rgba(255,255,255,0) 4deg 11deg);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.55) 30%, transparent 62%); }
+  .cover .halo { position: relative; top: auto; right: auto; opacity: 1; display: block; width: 1.25in; height: auto; margin: 0 0 4pt 0.02in; overflow: visible;
+    filter: drop-shadow(0 0 5px #fff) drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
+  .cover h1 span { color: #7a7a7a; }
 </style>
 </head>
 <body>
 
 <!-- COVER -->
 <div class="cover">
+  <div class="rays"></div>
   <div class="glow"></div><div class="glow2"></div>
   <svg viewBox="0 0 300 200" fill="none" aria-hidden="true">
-    <polyline points="0,190 50,150 85,165 140,110 180,125 235,60 300,10" stroke="#3a9ad9" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-    <polygon points="300,10 268,14 290,38" fill="#89cff0"/>
+    <polyline points="0,190 50,150 85,165 140,110 180,125 235,60 300,10" stroke="#111111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="300,10 268,14 290,38" fill="#cfcfcf"/>
   </svg>
+  <svg class="halo" viewBox="0 0 80 18" aria-hidden="true"><defs><linearGradient id="haloRing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a0a0a"/><stop offset=".35" stop-color="#6b6b6b"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".65" stop-color="#6b6b6b"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient></defs><ellipse cx="40" cy="9" rx="31" ry="5" fill="none" stroke="url(#haloRing)" stroke-width="2.8"/><ellipse cx="40" cy="8.4" rx="31" ry="5" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width=".7"/></svg>
   <div class="brand">Ascend Coaching</div>
   <h1>Everything you need to know about starting <span>peptides</span></h1>
   <p class="sub">What peptides are, what they actually do in your body, what the science says, and the questions to ask before you ever start one.</p>

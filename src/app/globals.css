@@ -2,13 +2,13 @@
 @import "@fontsource/bebas-neue/400.css";
 
 @theme {
-  --color-brand: #3a9ad9;
-  --color-brand-dark: #2378b5;
+  --color-brand: #111111;
+  --color-brand-dark: #3a3a3a;
   --color-ink: #0a0a0a;
   --color-paper: #ffffff;
-  --color-card: #f4f9fc;
-  --color-mist: #e6f4fc;
-  --color-cream: #f7f0e3;
+  --color-card: #f7f7f7;
+  --color-mist: #f1f1f1;
+  --color-cream: #f3f3f3;
   --font-logo: "Bebas Neue", ui-sans-serif, system-ui, sans-serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -33,12 +33,12 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 
 /* Hero live background */
 .hero-orb { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .35; }
-.hero-orb-1 { width: 640px; height: 640px; background: #89cff0; top: -260px; left: -120px; animation: drift1 18s ease-in-out infinite alternate; }
-.hero-orb-2 { width: 560px; height: 560px; background: #a9c8ff; top: -120px; right: -140px; opacity: .3; animation: drift2 22s ease-in-out infinite alternate; }
-.hero-orb-3 { width: 480px; height: 480px; background: #b8f0ee; bottom: 10%; left: 35%; opacity: .25; animation: drift1 26s ease-in-out infinite alternate-reverse; }
+.hero-orb-1 { width: 640px; height: 640px; background: #cfcfcf; top: -260px; left: -120px; animation: drift1 18s ease-in-out infinite alternate; }
+.hero-orb-2 { width: 560px; height: 560px; background: #e0e0e0; top: -120px; right: -140px; opacity: .3; animation: drift2 22s ease-in-out infinite alternate; }
+.hero-orb-3 { width: 480px; height: 480px; background: #eeeeee; bottom: 10%; left: 35%; opacity: .25; animation: drift1 26s ease-in-out infinite alternate-reverse; }
 .hero-sun { position: absolute; width: 760px; height: 760px; right: -60px; top: 50%; transform: translateY(-55%); border-radius: 9999px;
-  background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(214,238,252,.7) 30%, rgba(137,207,240,.25) 55%, transparent 70%); }
-.hero-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(35,120,181,.16) 1px, transparent 1.4px); background-size: 26px 26px;
+  background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(240,240,240,0.7) 30%, rgba(170,170,170,0.25) 55%, transparent 70%); }
+.hero-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,0.088) 1px, transparent 1.4px); background-size: 26px 26px;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 20%, transparent 75%); }
 .hero-rays { position: absolute; left: 50%; top: 5%; width: 1100px; height: 1100px; margin-left: -550px; opacity: .6;
   background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.8) 0deg 3deg, transparent 3deg 12deg);
@@ -52,7 +52,7 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 @keyframes drift2 { to { transform: translate(-200px, -100px) scale(0.9); } }
 .hero-grid {
   position: absolute; inset: 0;
-  background-image: linear-gradient(rgba(58,154,217,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(58,154,217,.06) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(0,0,0,0.033) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.033) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   animation: gridrise 6s linear infinite;
@@ -61,7 +61,7 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 @media (prefers-reduced-motion: reduce) { .hero-orb, .hero-grid, .hero-rays, .ridge { animation: none; } }
 
 /* Hero clouds + growth arrow */
-.cloud { position: absolute; color: #b8d8ec; filter: blur(14px); will-change: transform; }
+.cloud { position: absolute; color: #dcdcdc; filter: blur(14px); will-change: transform; }
 .cloud-a { width: 520px; top: 6%;  left: -10%; opacity: .35; animation: cloud-drift 70s linear infinite; }
 .cloud-b { width: 380px; top: 30%; left: 55%;  opacity: .3; animation: cloud-drift 90s linear infinite -30s; }
 .cloud-c { width: 640px; top: 58%; left: 10%;  opacity: .25; animation: cloud-drift 110s linear infinite -60s; }
@@ -82,7 +82,7 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 
 /* Hero upgrade: shimmering headline word, floating plan card, rising bars */
 .text-shimmer {
-  background-image: linear-gradient(90deg, #2378b5, #3a9ad9, #89cff0, #3a9ad9, #2378b5);
+  background-image: linear-gradient(90deg, #2b2b2b, #111111, #cfcfcf, #111111, #2b2b2b);
   background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: flow 5s linear infinite;
 }
@@ -94,9 +94,9 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 @media (prefers-reduced-motion: reduce) { .text-shimmer, .hero-float, .hero-float-2, .hero-bar { animation: none; } }
 
 /* ---- Gym-progress hero ---- */
-.hero-spot { position: absolute; inset: 0; background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 40%), rgba(58,154,217,.16), transparent 60%); transition: background .15s; }
+.hero-spot { position: absolute; inset: 0; background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 40%), rgba(0,0,0,0.088), transparent 60%); transition: background .15s; }
 .hero-floor { position: absolute; left: -50%; right: -50%; bottom: -5%; height: 45%;
-  background-image: linear-gradient(rgba(35,120,181,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(35,120,181,.14) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(0,0,0,0.077) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.077) 1px, transparent 1px);
   background-size: 64px 64px; transform: perspective(500px) rotateX(62deg); transform-origin: bottom;
   -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%); mask-image: linear-gradient(to top, #000 10%, transparent 90%);
   animation: floor-run 3s linear infinite; }
@@ -113,19 +113,19 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
 [data-reveal].in { opacity: 1; transform: none; }
 .lift { transition: transform .25s ease, box-shadow .25s ease; }
-.lift:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -20px rgba(35,120,181,.45); }
+.lift:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -20px rgba(0,0,0,0.248); }
 .marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-.scroll-bar { position: fixed; top: 0; left: 0; height: 3px; z-index: 60; width: 100%; transform-origin: left; transform: scaleX(var(--sp, 0)); background: linear-gradient(90deg,#3a9ad9,#89cff0); }
+.scroll-bar { position: fixed; top: 0; left: 0; height: 3px; z-index: 60; width: 100%; transform-origin: left; transform: scaleX(var(--sp, 0)); background: linear-gradient(90deg,#111111,#cfcfcf); }
 @media (prefers-reduced-motion: reduce) {
   .hero-floor, .plate, .pr-line, .pr-dot, .chip-float, .marquee { animation: none; opacity: 1; stroke-dashoffset: 0; }
   [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
 
 /* Cloud sky hero */
-.sky-cloud { position: absolute; left: 0; will-change: transform; animation-name: sky-drift; animation-timing-function: linear; animation-iteration-count: infinite; filter: drop-shadow(0 18px 30px rgba(35,120,181,.12)); }
+.sky-cloud { position: absolute; left: 0; will-change: transform; animation-name: sky-drift; animation-timing-function: linear; animation-iteration-count: infinite; filter: drop-shadow(0 18px 30px rgba(0,0,0,0.066)); }
 .sky-far { opacity: .55; filter: blur(2px); }
-.sky-mid { opacity: .8; filter: blur(1px) drop-shadow(0 18px 30px rgba(35,120,181,.12)); }
+.sky-mid { opacity: .8; filter: blur(1px) drop-shadow(0 18px 30px rgba(0,0,0,0.066)); }
 .sky-near { opacity: .97; }
 @keyframes sky-drift { from { transform: translateX(-60vw); } to { transform: translateX(120vw); } }
 @media (prefers-reduced-motion: reduce) { .sky-cloud { animation: none; } }
@@ -133,15 +133,15 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 /* White growth hero */
 .growth-area { opacity: 0; animation: fade-in 1.2s 2s ease-out forwards; }
 @keyframes fade-in { to { opacity: 1; } }
-.grow-plus { position: absolute; bottom: -20px; font-weight: 900; color: #3a9ad9; opacity: 0; animation: grow-rise 9s linear infinite; }
+.grow-plus { position: absolute; bottom: -20px; font-weight: 900; color: #111111; opacity: 0; animation: grow-rise 9s linear infinite; }
 @keyframes grow-rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .5; } 80% { opacity: .25; } 100% { transform: translateY(-80vh); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .growth-area, .grow-plus { animation: none; opacity: 1; } .grow-plus { display: none; } }
 
 /* Subtle aesthetic hero */
 .aura { position: absolute; border-radius: 9999px; filter: blur(100px); }
-.aura-1 { width: 620px; height: 620px; right: -120px; top: -180px; background: #bfe6fa; opacity: .7; animation: drift1 22s ease-in-out infinite alternate; }
-.aura-2 { width: 520px; height: 520px; right: 22%; bottom: -260px; background: #d8effc; opacity: .8; animation: drift2 26s ease-in-out infinite alternate; }
-.aura-3 { width: 420px; height: 420px; left: -160px; top: 30%; background: #e9f6fd; opacity: .9; animation: drift1 30s ease-in-out infinite alternate-reverse; }
+.aura-1 { width: 620px; height: 620px; right: -120px; top: -180px; background: #e2e2e2; opacity: .7; animation: drift1 22s ease-in-out infinite alternate; }
+.aura-2 { width: 520px; height: 520px; right: 22%; bottom: -260px; background: #ececec; opacity: .8; animation: drift2 26s ease-in-out infinite alternate; }
+.aura-3 { width: 420px; height: 420px; left: -160px; top: 30%; background: #f4f4f4; opacity: .9; animation: drift1 30s ease-in-out infinite alternate-reverse; }
 .hero-lines { animation: lines-float 18s ease-in-out infinite alternate; }
 @keyframes lines-float { from { transform: translateY(0); } to { transform: translateY(-14px); } }
 @media (prefers-reduced-motion: reduce) { .aura, .hero-lines { animation: none; } }
@@ -153,13 +153,13 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 
 /* Site-wide live background (PageBackground). Moves with scroll via --sy / --sp. */
 .page-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-  background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, #e6f4fc calc(var(--sp, 0) * 100%), #ffffff) 100%); }
+  background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, #f1f1f1 calc(var(--sp, 0) * 100%), #ffffff) 100%); }
 .page-glow { position: absolute; border-radius: 9999px; will-change: transform; }
 .page-glow-1 { width: 70vmax; height: 70vmax; left: -25vmax; top: -20vmax;
-  background: radial-gradient(circle, rgba(137,207,240,.42), rgba(137,207,240,0) 62%);
+  background: radial-gradient(circle, rgba(170,170,170,0.42), rgba(170,170,170,0.0) 62%);
   transform: translate3d(calc(var(--sp, 0) * 18vw), calc(var(--sy, 0) * -0.06px), 0); animation: glowA 22s ease-in-out infinite alternate; }
 .page-glow-2 { width: 60vmax; height: 60vmax; right: -22vmax; top: 35vh;
-  background: radial-gradient(circle, rgba(58,154,217,.24), rgba(58,154,217,0) 62%);
+  background: radial-gradient(circle, rgba(0,0,0,0.132), rgba(0,0,0,0.0) 62%);
   transform: translate3d(calc(var(--sp, 0) * -22vw), calc(var(--sy, 0) * -0.12px), 0); animation: glowB 28s ease-in-out infinite alternate; }
 .page-glow-3 { width: 55vmax; height: 55vmax; left: 20vw; top: 90vh;
   background: radial-gradient(circle, rgba(247,240,227,.85), rgba(247,240,227,0) 60%);
@@ -190,19 +190,19 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 @media (prefers-reduced-motion: reduce) { .facet::after, .facet-emerald, .tier-emerald, .text-emerald-shine { animation: none; } }
 
 .page-particle { display: block; border-radius: 9999px; opacity: 0;
-  background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(137,207,240,.9) 45%, rgba(58,154,217,0) 100%);
-  box-shadow: 0 0 10px 2px rgba(137,207,240,.45); animation: particleRise 30s linear infinite; }
+  background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(170,170,170,0.9) 45%, rgba(0,0,0,0.0) 100%);
+  box-shadow: 0 0 10px 2px rgba(170,170,170,0.45); animation: particleRise 30s linear infinite; }
 @keyframes particleRise { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: .75; } 50% { transform: translate(var(--dx, 0px), -55vh); } 85% { opacity: .45; } 100% { transform: translate(0, -115vh); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .page-particle { animation: none; opacity: 0; } }
 
 /* More visible particles (v2) */
-.page-particle { background: radial-gradient(circle, #ffffff 0%, rgba(137,207,240,.95) 40%, rgba(58,154,217,0) 100%);
-  box-shadow: 0 0 14px 3px rgba(110,190,240,.55); }
-.page-particle.deep { background: radial-gradient(circle, #d4f1ff 0%, rgba(58,154,217,.95) 45%, rgba(35,120,181,0) 100%); box-shadow: 0 0 12px 3px rgba(58,154,217,.5); }
+.page-particle { background: radial-gradient(circle, #ffffff 0%, rgba(170,170,170,0.95) 40%, rgba(0,0,0,0.0) 100%);
+  box-shadow: 0 0 14px 3px rgba(110,110,110,0.385); }
+.page-particle.deep { background: radial-gradient(circle, #ffffff 0%, rgba(0,0,0,0.522) 45%, rgba(0,0,0,0.0) 100%); box-shadow: 0 0 12px 3px rgba(0,0,0,0.275); }
 @keyframes particleRise { 0% { transform: translate(0, 0); opacity: 0; } 8% { opacity: .95; } 50% { transform: translate(var(--dx, 0px), -55vh); opacity: .85; } 88% { opacity: .6; } 100% { transform: translate(0, -115vh); opacity: 0; } }
 @media (max-width: 640px) { .page-chev-wrap:nth-child(3n) { display: none; } }
 
-.facet-blue { background: linear-gradient(135deg, #e6f4fc 0%, #b9e1f7 40%, #f2faff 60%, #a8d8f3 100%); }
+.facet-blue { background: linear-gradient(135deg, #f1f1f1 0%, #dedede 40%, #fafafa 60%, #d4d4d4 100%); }
 
 /* Starter: brighter silver diamond finish */
 .facet-silver { background: linear-gradient(135deg, #8e979f 0%, #d8dde2 22%, #ffffff 42%, #b9c1c8 58%, #eef1f4 76%, #8f98a1 100%); background-size: 200% 200%; animation: flow 9s ease-in-out infinite alternate; }
@@ -212,7 +212,7 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 /* Diamond finish v3: crisp triangulated facets, edge highlights, prism sweep and twinkling glints */
 .facet::before { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' preserveAspectRatio='none'><polygon points='0.0,0.0 48.4,0.0 49.2,55.2' fill='%23fff' fill-opacity='0.40' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='0.0,0.0 49.2,55.2 0.0,56.4' fill='%23fff' fill-opacity='0.20' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='48.4,0.0 96.6,0.0 49.2,55.2' fill='%23fff' fill-opacity='0.16' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='96.6,0.0 76.5,43.1 49.2,55.2' fill='%23fff' fill-opacity='0.15' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='96.6,0.0 142.8,0.0 125.2,45.2' fill='%23000' fill-opacity='0.16' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='96.6,0.0 125.2,45.2 76.5,43.1' fill='%23fff' fill-opacity='0.12' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='142.8,0.0 191.9,0.0 125.2,45.2' fill='%23000' fill-opacity='0.10' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='191.9,0.0 180.1,30.4 125.2,45.2' fill='%23fff' fill-opacity='0.18' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='191.9,0.0 229.9,0.0 213.2,37.8' fill='%23000' fill-opacity='0.14' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='191.9,0.0 213.2,37.8 180.1,30.4' fill='%23fff' fill-opacity='0.23' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='229.9,0.0 280.2,0.0 213.2,37.8' fill='%23fff' fill-opacity='0.39' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='280.2,0.0 280.0,51.4 213.2,37.8' fill='%23fff' fill-opacity='0.26' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='280.2,0.0 296.0,0.0 300.2,52.3' fill='%23000' fill-opacity='0.06' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='280.2,0.0 300.2,52.3 280.0,51.4' fill='%23000' fill-opacity='0.15' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='296.0,0.0 354.5,0.0 300.2,52.3' fill='%23000' fill-opacity='0.13' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='354.5,0.0 344.0,47.3 300.2,52.3' fill='%23fff' fill-opacity='0.24' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='354.5,0.0 400.0,0.0 400.0,33.5' fill='%23fff' fill-opacity='0.37' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='354.5,0.0 400.0,33.5 344.0,47.3' fill='%23fff' fill-opacity='0.25' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='0.0,56.4 49.2,55.2 0.0,74.0' fill='%23000' fill-opacity='0.14' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='49.2,55.2 56.3,79.9 0.0,74.0' fill='%23000' fill-opacity='0.09' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='49.2,55.2 76.5,43.1 79.8,101.5' fill='%23fff' fill-opacity='0.33' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='49.2,55.2 79.8,101.5 56.3,79.9' fill='%23fff' fill-opacity='0.19' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='76.5,43.1 125.2,45.2 79.8,101.5' fill='%23fff' fill-opacity='0.15' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='125.2,45.2 145.3,82.1 79.8,101.5' fill='%23fff' fill-opacity='0.42' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='125.2,45.2 180.1,30.4 192.5,89.1' fill='%23000' fill-opacity='0.12' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='125.2,45.2 192.5,89.1 145.3,82.1' fill='%23fff' fill-opacity='0.21' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='180.1,30.4 213.2,37.8 192.5,89.1' fill='%23fff' fill-opacity='0.19' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='213.2,37.8 227.9,79.7 192.5,89.1' fill='%23000' fill-opacity='0.14' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='213.2,37.8 280.0,51.4 280.8,93.3' fill='%23fff' fill-opacity='0.35' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='213.2,37.8 280.8,93.3 227.9,79.7' fill='%23000' fill-opacity='0.12' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='280.0,51.4 300.2,52.3 280.8,93.3' fill='%23000' fill-opacity='0.13' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='300.2,52.3 326.0,99.0 280.8,93.3' fill='%23fff' fill-opacity='0.33' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='300.2,52.3 344.0,47.3 349.1,84.1' fill='%23fff' fill-opacity='0.26' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='300.2,52.3 349.1,84.1 326.0,99.0' fill='%23000' fill-opacity='0.12' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='344.0,47.3 400.0,33.5 349.1,84.1' fill='%23fff' fill-opacity='0.40' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='400.0,33.5 400.0,78.6 349.1,84.1' fill='%23000' fill-opacity='0.11' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='0.0,74.0 56.3,79.9 30.5,126.4' fill='%23fff' fill-opacity='0.28' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='0.0,74.0 30.5,126.4 0.0,122.1' fill='%23fff' fill-opacity='0.31' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='56.3,79.9 79.8,101.5 30.5,126.4' fill='%23fff' fill-opacity='0.36' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='79.8,101.5 92.2,118.1 30.5,126.4' fill='%23000' fill-opacity='0.14' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='79.8,101.5 145.3,82.1 139.0,127.5' fill='%23fff' fill-opacity='0.31' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='79.8,101.5 139.0,127.5 92.2,118.1' fill='%23000' fill-opacity='0.14' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='145.3,82.1 192.5,89.1 139.0,127.5' fill='%23fff' fill-opacity='0.37' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='192.5,89.1 171.7,140.9 139.0,127.5' fill='%23000' fill-opacity='0.12' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='192.5,89.1 227.9,79.7 221.6,126.8' fill='%23000' fill-opacity='0.15' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='192.5,89.1 221.6,126.8 171.7,140.9' fill='%23fff' fill-opacity='0.27' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='227.9,79.7 280.8,93.3 221.6,126.8' fill='%23fff' fill-opacity='0.37' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='280.8,93.3 266.1,137.7 221.6,126.8' fill='%23000' fill-opacity='0.10' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='280.8,93.3 326.0,99.0 296.9,145.3' fill='%23000' fill-opacity='0.13' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='280.8,93.3 296.9,145.3 266.1,137.7' fill='%23000' fill-opacity='0.06' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='326.0,99.0 349.1,84.1 296.9,145.3' fill='%23000' fill-opacity='0.11' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='349.1,84.1 340.3,139.0 296.9,145.3' fill='%23000' fill-opacity='0.09' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='349.1,84.1 400.0,78.6 400.0,141.7' fill='%23000' fill-opacity='0.13' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='349.1,84.1 400.0,141.7 340.3,139.0' fill='%23000' fill-opacity='0.13' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='0.0,122.1 30.5,126.4 0.0,162.5' fill='%23fff' fill-opacity='0.15' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='30.5,126.4 53.7,172.3 0.0,162.5' fill='%23fff' fill-opacity='0.31' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='30.5,126.4 92.2,118.1 91.4,162.3' fill='%23fff' fill-opacity='0.32' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='30.5,126.4 91.4,162.3 53.7,172.3' fill='%23000' fill-opacity='0.05' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='92.2,118.1 139.0,127.5 91.4,162.3' fill='%23fff' fill-opacity='0.17' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='139.0,127.5 118.8,167.1 91.4,162.3' fill='%23fff' fill-opacity='0.14' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='139.0,127.5 171.7,140.9 192.3,167.5' fill='%23fff' fill-opacity='0.16' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='139.0,127.5 192.3,167.5 118.8,167.1' fill='%23fff' fill-opacity='0.11' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='171.7,140.9 221.6,126.8 192.3,167.5' fill='%23fff' fill-opacity='0.22' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='221.6,126.8 230.4,188.0 192.3,167.5' fill='%23000' fill-opacity='0.11' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='221.6,126.8 266.1,137.7 280.8,171.6' fill='%23fff' fill-opacity='0.39' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='221.6,126.8 280.8,171.6 230.4,188.0' fill='%23fff' fill-opacity='0.23' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='266.1,137.7 296.9,145.3 280.8,171.6' fill='%23fff' fill-opacity='0.23' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='296.9,145.3 306.5,176.7 280.8,171.6' fill='%23fff' fill-opacity='0.37' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='296.9,145.3 340.3,139.0 364.4,165.0' fill='%23fff' fill-opacity='0.11' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='296.9,145.3 364.4,165.0 306.5,176.7' fill='%23000' fill-opacity='0.05' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='340.3,139.0 400.0,141.7 364.4,165.0' fill='%23fff' fill-opacity='0.21' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='400.0,141.7 400.0,183.0 364.4,165.0' fill='%23000' fill-opacity='0.15' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='0.0,162.5 53.7,172.3 54.0,220.0' fill='%23000' fill-opacity='0.09' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='0.0,162.5 54.0,220.0 0.0,220.0' fill='%23000' fill-opacity='0.12' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='53.7,172.3 91.4,162.3 54.0,220.0' fill='%23fff' fill-opacity='0.15' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='91.4,162.3 100.4,220.0 54.0,220.0' fill='%23000' fill-opacity='0.11' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='91.4,162.3 118.8,167.1 118.5,220.0' fill='%23000' fill-opacity='0.16' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='91.4,162.3 118.5,220.0 100.4,220.0' fill='%23000' fill-opacity='0.08' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='118.8,167.1 192.3,167.5 118.5,220.0' fill='%23000' fill-opacity='0.04' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='192.3,167.5 192.0,220.0 118.5,220.0' fill='%23fff' fill-opacity='0.28' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='192.3,167.5 230.4,188.0 209.1,220.0' fill='%23000' fill-opacity='0.06' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='192.3,167.5 209.1,220.0 192.0,220.0' fill='%23000' fill-opacity='0.15' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='230.4,188.0 280.8,171.6 209.1,220.0' fill='%23fff' fill-opacity='0.24' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='280.8,171.6 261.6,220.0 209.1,220.0' fill='%23fff' fill-opacity='0.19' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='280.8,171.6 306.5,176.7 314.7,220.0' fill='%23000' fill-opacity='0.09' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='280.8,171.6 314.7,220.0 261.6,220.0' fill='%23000' fill-opacity='0.15' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='306.5,176.7 364.4,165.0 314.7,220.0' fill='%23000' fill-opacity='0.07' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='364.4,165.0 368.9,220.0 314.7,220.0' fill='%23000' fill-opacity='0.10' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='364.4,165.0 400.0,183.0 400.0,220.0' fill='%23fff' fill-opacity='0.20' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/><polygon points='364.4,165.0 400.0,220.0 368.9,220.0' fill='%23000' fill-opacity='0.10' stroke='%23fff' stroke-opacity='.22' stroke-width='.6'/></svg>"); background-size: 100% 100%; mix-blend-mode: soft-light; opacity: 1; }
 .facet::after { background:
-    linear-gradient(115deg, transparent 32%, rgba(255,255,255,.0) 38%, rgba(255,255,255,.55) 46%, rgba(190,230,255,.35) 49%, rgba(255,240,200,.3) 52%, transparent 60%);
+    linear-gradient(115deg, transparent 32%, rgba(255,255,255,.0) 38%, rgba(255,255,255,.55) 46%, rgba(255,255,255,0.35) 49%, rgba(255,240,200,.3) 52%, transparent 60%);
   background-size: 260% 100%; mix-blend-mode: overlay; animation: facetSweep 5.5s ease-in-out infinite; }
 .facet-glints { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .facet-glints i { position: absolute; width: 14px; height: 14px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0Z' fill='%23fff'/></svg>") center/contain no-repeat;
@@ -231,3 +231,30 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 /* Elite: deep emerald */
 .facet-emerald { background: linear-gradient(135deg, #01241b 0%, #05553e 22%, #12b07c 42%, #7ef0c4 52%, #0b7a58 64%, #034532 82%, #01241b 100%); background-size: 200% 200%; animation: flow 9s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .facet-silver, .tier-silver, .facet-gold, .facet-emerald, .facet-glints i { animation: none; } }
+
+/* ==== Heavenly white & black theme ==== */
+/* Logo halo: floats gently and breathes a soft glow */
+.halo { overflow: visible; filter: drop-shadow(0 0 4px rgba(255,255,255,.95)) drop-shadow(0 2px 3px rgba(0,0,0,.18)); animation: halo-float 4.5s ease-in-out infinite; }
+
+.hero-halo { filter: drop-shadow(0 0 10px rgba(255,255,255,1)) drop-shadow(0 0 22px rgba(255,255,255,1)) drop-shadow(0 6px 8px rgba(0,0,0,.16)); animation-duration: 6s; }
+@keyframes halo-float { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -4px); } }
+/* Hero: soft grey sky at the edges, pure white light pouring from above */
+.heaven-sky { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 80% at 50% -10%, #ffffff 0%, #ffffff 35%, #f1f1f1 70%, #e6e6e6 100%); }
+.heaven-rays { position: absolute; left: 50%; top: -620px; width: 1600px; height: 1600px; margin-left: -800px;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,1) 0deg 4deg, rgba(255,255,255,0) 4deg 11deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.6) 30%, transparent 62%); mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.6) 30%, transparent 62%);
+  animation: rays-spin 140s linear infinite; }
+.heaven-light { position: absolute; left: 50%; top: -340px; width: 1100px; height: 760px; margin-left: -550px; border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,1) 0%, rgba(255,255,255,.85) 35%, rgba(255,255,255,0) 70%); }
+@media (prefers-reduced-motion: reduce) { .halo, .heaven-rays { animation: none; } .halo { transform: translateX(-50%); } }
+
+/* Site-wide background: white light from above, soft silver depth below */
+.page-bg { background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, #ececec calc(var(--sp, 0) * 100%), #fbfbfb) 100%); }
+.page-glow-1 { background: radial-gradient(circle, rgba(255,255,255,1), rgba(255,255,255,0) 62%); }
+.page-glow-2 { background: radial-gradient(circle, rgba(0,0,0,.05), rgba(0,0,0,0) 62%); }
+.page-glow-3 { background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 60%); }
+/* Floating light motes: white cores with a soft silver aura */
+.page-particle { background: radial-gradient(circle, #ffffff 0%, #ffffff 35%, rgba(200,200,200,.9) 60%, rgba(200,200,200,0) 100%);
+  box-shadow: 0 0 12px 3px rgba(255,255,255,.9), 0 0 4px 1px rgba(0,0,0,.1); }
+.page-particle.deep { background: radial-gradient(circle, #ffffff 0%, rgba(140,140,140,.85) 50%, rgba(140,140,140,0) 100%); box-shadow: 0 0 10px 2px rgba(0,0,0,.16); }
+.scroll-bar { background: linear-gradient(90deg, #000000, #9a9a9a, #ffffff); box-shadow: 0 0 8px rgba(0,0,0,.25); }
