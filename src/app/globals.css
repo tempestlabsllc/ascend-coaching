@@ -251,11 +251,11 @@ body { background: var(--color-paper); }
   animation: rays-spin 160s linear infinite; }
 .heaven-light { position: absolute; left: 50%; top: -360px; width: 1200px; height: 780px; margin-left: -600px; border-radius: 9999px;
   background: radial-gradient(ellipse at center, rgba(255,255,255,1) 0%, rgba(255,253,248,.8) 35%, rgba(255,253,248,0) 70%); }
-.heaven-cloud { position: absolute; left: 0; filter: blur(10px); animation: sky-drift linear infinite; will-change: transform; }
-.cloud-bank { position: absolute; left: 0; right: 0; bottom: 0; height: 180px; filter: blur(3px) drop-shadow(0 -8px 24px rgba(160,135,90,.06)); }
-.cloud-bank::after { content: ""; position: absolute; inset: auto 0 0 0; height: 70px; background: linear-gradient(180deg, rgba(253,250,244,0), var(--color-paper)); }
-@media (max-width: 640px) { .cloud-bank { height: 110px; transform: scale(.6); transform-origin: bottom; } }
-@media (prefers-reduced-motion: reduce) { .halo, .heaven-rays, .heaven-cloud { animation: none; } }
+.heaven-pool { position: absolute; border-radius: 9999px; }
+.heaven-pool-1 { width: 760px; height: 520px; left: -220px; top: 30%; background: radial-gradient(ellipse at center, rgba(255,255,255,.9), rgba(255,255,255,0) 65%); animation: glowA 26s ease-in-out infinite alternate; }
+.heaven-pool-2 { width: 820px; height: 560px; right: -260px; top: 10%; background: radial-gradient(ellipse at center, rgba(255,255,255,.85), rgba(255,255,255,0) 65%); animation: glowB 30s ease-in-out infinite alternate; }
+.heaven-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, rgba(253,250,244,0), var(--color-paper) 85%); }
+@media (prefers-reduced-motion: reduce) { .halo, .heaven-rays, .heaven-pool { animation: none; } }
 
 /* Headline word: soft champagne shimmer */
 .text-shimmer { background-image: linear-gradient(90deg, #8c7349, #c2a873, #efe2c4, #c2a873, #8c7349); }
