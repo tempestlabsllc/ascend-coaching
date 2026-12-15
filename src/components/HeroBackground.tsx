@@ -1,5 +1,5 @@
 // Hero background: angelic and soft. A warm cream sky with light pouring down from
-// above, three interlocking 3D champagne rings turning slowly in the light, and soft
+// above, two 3D champagne rings meeting in an infinity loop, turning slowly in the light, and soft
 // pools of white light that fade into the page.
 
 export function Rings3D({ className = "" }: { className?: string }) {
@@ -7,7 +7,6 @@ export function Rings3D({ className = "" }: { className?: string }) {
     <div className={`rings3d-stage ${className}`} aria-hidden>
       <div className="rings3d">
         <span className="ring3d ring3d-a" />
-        <span className="ring3d ring3d-b" />
         <span className="ring3d ring3d-c" />
       </div>
     </div>
