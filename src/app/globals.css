@@ -236,11 +236,25 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 @theme { --color-paper: #fdfaf4; --color-card: #faf5ea; --color-mist: #f4ede0; --color-cream: #f6efe1; --color-gold: #b9a274; --color-champagne: #e9dcc0; }
 body { background: var(--color-paper); }
 
-/* Realistic glowing halo above the headline: floats gently and breathes */
-.glow-halo { overflow: visible; filter: drop-shadow(0 0 12px rgba(255,255,255,1)) drop-shadow(0 0 30px rgba(255,255,255,.95)) drop-shadow(0 0 60px rgba(255,255,255,.8)); animation: halo-breathe 5s ease-in-out infinite; }
-@keyframes halo-breathe { 0%, 100% { transform: translateY(0); opacity: .92; } 50% { transform: translateY(-6px); opacity: 1; } }
-.glow-halo-sheen { animation: halo-sheen 5s ease-in-out infinite; }
-@keyframes halo-sheen { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+/* 3D glowing halo above the headline: stacked ring layers give it a solid tube, tilted in
+   perspective and slowly turning so its pearl-white highlights travel around it. */
+.halo3d-stage { --hw: 380px; position: relative; width: var(--hw); height: calc(var(--hw) * .34); perspective: 900px; }
+.halo3d-aura { position: absolute; left: -12%; right: -12%; top: -40%; bottom: -40%; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0) 32%, rgba(255,255,255,.95) 48%, rgba(255,255,255,.55) 58%, rgba(255,255,255,0) 72%);
+  filter: blur(6px); animation: halo-pulse 4s ease-in-out infinite; }
+.halo3d-tilt { position: absolute; left: 50%; top: 50%; width: var(--hw); height: var(--hw); margin: calc(var(--hw) * -.5) 0 0 calc(var(--hw) * -.5);
+  transform-style: preserve-3d; transform: rotateX(74deg); animation: halo-bob 6s ease-in-out infinite; }
+.halo3d-spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: halo-spin 14s linear infinite; }
+.halo3d-layer { position: absolute; inset: calc(var(--grow) * -1); border-radius: 50%; --band: calc(10px + var(--grow) * 2);
+  background: conic-gradient(from 0deg, #ffffff, #f6f3ec, #e0d9cc, #c6bdad, #ece7de, #ffffff, #ffffff, #f2eee6, #d6cebf, #f9f7f2, #ffffff);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--band)), #000 calc(100% - var(--band) + 1px), #000 calc(100% - 1px), transparent);
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--band)), #000 calc(100% - var(--band) + 1px), #000 calc(100% - 1px), transparent);
+  opacity: var(--shade); }
+.halo3d-stage { filter: drop-shadow(0 0 10px rgba(255,255,255,1)) drop-shadow(0 0 26px rgba(255,255,255,.95)) drop-shadow(0 0 54px rgba(255,255,255,.9)) drop-shadow(0 0 90px rgba(255,250,235,.7)) drop-shadow(0 14px 18px rgba(120,95,55,.26)); }
+@keyframes halo-spin { to { transform: rotateZ(360deg); } }
+@keyframes halo-bob { 0%, 100% { transform: translateY(0) rotateX(74deg); } 50% { transform: translateY(-8px) rotateX(71deg); } }
+@keyframes halo-pulse { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@media (max-width: 640px) { .halo3d-stage { --hw: 280px; } }
 
 /* Hero sky: deeper warm cream at the edges so the white halo and its light stand out.
    The light and rays radiate from the halo (--hx/--hy), above the headline on desktop. */
@@ -261,7 +275,7 @@ body { background: var(--color-paper); }
 .heaven-pool-1 { width: 760px; height: 520px; left: -220px; top: 55%; background: radial-gradient(ellipse at center, rgba(255,255,255,.6), rgba(255,255,255,0) 65%); animation: glowA 26s ease-in-out infinite alternate; }
 .heaven-pool-2 { width: 820px; height: 560px; right: -260px; top: 10%; background: radial-gradient(ellipse at center, rgba(255,255,255,.7), rgba(255,255,255,0) 65%); animation: glowB 30s ease-in-out infinite alternate; }
 .heaven-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(180deg, rgba(253,250,244,0), var(--color-paper) 90%); }
-@media (prefers-reduced-motion: reduce) { .heaven-rays, .heaven-pool, .glow-halo, .glow-halo-sheen { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .heaven-rays, .heaven-pool, .halo3d-aura, .halo3d-tilt, .halo3d-spin { animation: none; } }
 
 /* Headline word: soft champagne shimmer */
 .text-shimmer { background-image: linear-gradient(90deg, #8c7349, #c2a873, #efe2c4, #c2a873, #8c7349); }

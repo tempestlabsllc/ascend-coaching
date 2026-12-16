@@ -22,9 +22,9 @@ export default function Home() {
         <HeroBackground />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="text-center lg:text-left">
-            <p className="text-xs font-bold uppercase tracking-[0.32em] text-black/45">{site.name} · 1:1 online coaching</p>
-            <div className="relative mx-auto mt-5 h-[82px] w-[300px] sm:h-[104px] sm:w-[380px] lg:ml-[85px]">
-              <GlowHalo className="absolute inset-0 h-full w-full" />
+            <p className="relative z-10 text-xs font-bold uppercase tracking-[0.32em] text-black/50">{site.name} · 1:1 online coaching</p>
+            <div className="relative mx-auto mt-8 mb-3 flex justify-center lg:ml-[85px] lg:w-[380px]">
+              <GlowHalo />
             </div>
             <h1 className="relative -mt-1 text-5xl font-black uppercase leading-[0.92] tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]">
               Start your <span className="text-shimmer">ascension</span> today
