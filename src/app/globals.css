@@ -237,25 +237,30 @@ body { background: var(--color-paper); color: #16181d; color-scheme: light; }
 body { background: var(--color-paper); }
 
 /* Realistic glowing halo above the headline: floats gently and breathes */
-.glow-halo { overflow: visible; filter: drop-shadow(0 0 14px rgba(255,225,150,.85)) drop-shadow(0 0 34px rgba(240,200,120,.55)) drop-shadow(0 12px 22px rgba(150,115,50,.2)); animation: halo-breathe 5s ease-in-out infinite; }
+.glow-halo { overflow: visible; filter: drop-shadow(0 0 12px rgba(255,255,255,1)) drop-shadow(0 0 30px rgba(255,255,255,.95)) drop-shadow(0 0 60px rgba(255,255,255,.8)); animation: halo-breathe 5s ease-in-out infinite; }
 @keyframes halo-breathe { 0%, 100% { transform: translateY(0); opacity: .92; } 50% { transform: translateY(-6px); opacity: 1; } }
 .glow-halo-sheen { animation: halo-sheen 5s ease-in-out infinite; }
 @keyframes halo-sheen { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 
-/* Hero sky: warm cream at the edges, soft white light from above */
-.heaven-sky { position: absolute; inset: 0; background:
-  radial-gradient(ellipse 70% 60% at 50% -5%, #ffffff 0%, rgba(255,255,255,.9) 30%, rgba(255,255,255,0) 70%),
-  linear-gradient(180deg, #fbf6ec 0%, #f6eedf 55%, #f3e9d6 100%); }
-.heaven-rays { position: absolute; left: 50%; top: -660px; width: 1700px; height: 1700px; margin-left: -850px; opacity: .55;
-  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,1) 0deg 3deg, rgba(255,255,255,0) 3deg 12deg);
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.5) 28%, transparent 58%); mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.5) 28%, transparent 58%);
-  animation: rays-spin 160s linear infinite; }
-.heaven-light { position: absolute; left: 50%; top: -360px; width: 1200px; height: 780px; margin-left: -600px; border-radius: 9999px;
-  background: radial-gradient(ellipse at center, rgba(255,255,255,1) 0%, rgba(255,253,248,.8) 35%, rgba(255,253,248,0) 70%); }
+/* Hero sky: deeper warm cream at the edges so the white halo and its light stand out.
+   The light and rays radiate from the halo (--hx/--hy), above the headline on desktop. */
+.heaven-sky { position: absolute; inset: 0; --hx: 50%; --hy: 30%; background:
+  radial-gradient(ellipse 55% 50% at var(--hx) var(--hy), #ffffff 0%, rgba(255,255,255,.85) 25%, rgba(255,255,255,0) 70%),
+  linear-gradient(180deg, #f7efe0 0%, #f2e7d3 60%, #efe2ca 100%); }
+.heaven-rays { position: absolute; left: 50%; top: 30%; width: 1900px; height: 1900px; margin-left: -950px; margin-top: -950px; opacity: .7;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,1) 0deg 2.5deg, rgba(255,255,255,0) 2.5deg 10deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0, #000 4%, rgba(0,0,0,.45) 24%, transparent 50%); mask-image: radial-gradient(circle at 50% 50%, transparent 0, #000 4%, rgba(0,0,0,.45) 24%, transparent 50%);
+  animation: rays-spin 200s linear infinite; }
+.heaven-light { position: absolute; left: 50%; top: 30%; width: 900px; height: 520px; margin-left: -450px; margin-top: -260px; border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 30%, rgba(255,255,255,0) 68%); }
+@media (min-width: 1024px) {
+  .heaven-sky { --hx: calc(50% - 300px); --hy: 30%; }
+  .heaven-rays, .heaven-light { left: calc(50% - 300px); top: 30%; }
+}
 .heaven-pool { position: absolute; border-radius: 9999px; }
-.heaven-pool-1 { width: 760px; height: 520px; left: -220px; top: 30%; background: radial-gradient(ellipse at center, rgba(255,255,255,.9), rgba(255,255,255,0) 65%); animation: glowA 26s ease-in-out infinite alternate; }
-.heaven-pool-2 { width: 820px; height: 560px; right: -260px; top: 10%; background: radial-gradient(ellipse at center, rgba(255,255,255,.85), rgba(255,255,255,0) 65%); animation: glowB 30s ease-in-out infinite alternate; }
-.heaven-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, rgba(253,250,244,0), var(--color-paper) 85%); }
+.heaven-pool-1 { width: 760px; height: 520px; left: -220px; top: 55%; background: radial-gradient(ellipse at center, rgba(255,255,255,.6), rgba(255,255,255,0) 65%); animation: glowA 26s ease-in-out infinite alternate; }
+.heaven-pool-2 { width: 820px; height: 560px; right: -260px; top: 10%; background: radial-gradient(ellipse at center, rgba(255,255,255,.7), rgba(255,255,255,0) 65%); animation: glowB 30s ease-in-out infinite alternate; }
+.heaven-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(180deg, rgba(253,250,244,0), var(--color-paper) 90%); }
 @media (prefers-reduced-motion: reduce) { .heaven-rays, .heaven-pool, .glow-halo, .glow-halo-sheen { animation: none; } }
 
 /* Headline word: soft champagne shimmer */

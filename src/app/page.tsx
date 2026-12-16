@@ -22,17 +22,11 @@ export default function Home() {
         <HeroBackground />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-white/70 px-4 py-1.5 text-sm font-semibold text-brand-dark shadow-sm backdrop-blur">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand" />
-              </span>
-              {site.name} · 1:1 online coaching
-            </span>
-            <div className="relative mx-auto mt-4 h-[82px] w-[300px] sm:h-[104px] sm:w-[380px] lg:ml-[85px]">
+            <p className="text-xs font-bold uppercase tracking-[0.32em] text-black/45">{site.name} · 1:1 online coaching</p>
+            <div className="relative mx-auto mt-5 h-[82px] w-[300px] sm:h-[104px] sm:w-[380px] lg:ml-[85px]">
               <GlowHalo className="absolute inset-0 h-full w-full" />
             </div>
-            <h1 className="mt-1 text-5xl font-black uppercase leading-[0.92] tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]">
+            <h1 className="relative -mt-1 text-5xl font-black uppercase leading-[0.92] tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]">
               Start your <span className="text-shimmer">ascension</span> today
             </h1>
             <p className="mx-auto mt-7 max-w-xl text-lg text-black/70 lg:mx-0">
