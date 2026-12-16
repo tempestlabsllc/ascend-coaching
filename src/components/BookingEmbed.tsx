@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 // Calendly inline embed. When someone books, Calendly tells this page and we log it
 // to the admin Activity feed (see /api/booked).
 export default function BookingEmbed({ url }: { url: string }) {
-  const [src, setSrc] = useState(`${url}?hide_gdpr_banner=1&background_color=ffffff&text_color=16181d&primary_color=3a9ad9`);
+  const [src, setSrc] = useState(`${url}?hide_gdpr_banner=1&background_color=ffffff&text_color=16181d&primary_color=111111`);
   useEffect(() => {
     setSrc((s) => `${s}&embed_type=Inline&embed_domain=${encodeURIComponent(window.location.host)}`);
     const onMessage = (e: MessageEvent) => {

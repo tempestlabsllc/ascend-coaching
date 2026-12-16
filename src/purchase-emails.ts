@@ -31,7 +31,7 @@ export async function handleCompletedCheckout(sessionOrId: string | Stripe.Check
     const name = s.customer_details?.name?.split(" ")[0];
     const hi = `<p style="margin:0 0 14px">Hey${name ? ` ${esc(name)}` : ""},</p>`;
     const btn = (href: string, label: string) =>
-      `<a href="${href}" style="display:inline-block;background:#3a9ad9;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;margin:6px 8px 6px 0">${label}</a>`;
+      `<a href="${href}" style="display:inline-block;background:#111111;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;margin:6px 8px 6px 0">${label}</a>`;
 
     if (s.metadata?.kind === "tier") {
       const tier = tiers.find((t) => t.id === s.metadata?.id);
@@ -39,10 +39,10 @@ export async function handleCompletedCheckout(sessionOrId: string | Stripe.Check
       const eliteBlock =
         tier?.id === "elite" && subId
           ? `<div style="margin:20px 0;padding:18px;border-radius:12px;background:#0a0a0a;color:#fff">
-<p style="margin:0 0 6px;font-size:13px;letter-spacing:.12em;color:#89cff0;font-weight:700">ELITE PERK: ALL GUIDES FREE</p>
+<p style="margin:0 0 6px;font-size:13px;letter-spacing:.12em;color:#cfcfcf;font-weight:700">ELITE PERK: ALL GUIDES FREE</p>
 <p style="margin:0 0 12px;font-size:14px;color:#d1d5db">Every guide is unlocked for you while your membership is active, including new ones. Tap below on any phone or computer to unlock them there.</p>
-<a href="${site.url}/api/elite-claim?token=${eliteLoginToken(subId, 30)}" style="display:inline-block;background:#3a9ad9;color:#fff;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:999px">Unlock My Guides</a>
-<p style="margin:12px 0 0;font-size:12px;color:#9ca3af">Link expired? Enter your email on the <a href="${site.url}/shop#elite" style="color:#89cff0">Guides page</a> for a new one.</p></div>`
+<a href="${site.url}/api/elite-claim?token=${eliteLoginToken(subId, 30)}" style="display:inline-block;background:#111111;color:#fff;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:999px">Unlock My Guides</a>
+<p style="margin:12px 0 0;font-size:12px;color:#9ca3af">Link expired? Enter your email on the <a href="${site.url}/shop#elite" style="color:#cfcfcf">Guides page</a> for a new one.</p></div>`
           : "";
       await sendEmail(
         to,
@@ -68,7 +68,7 @@ ${receipt}`),
         emailLayout("Your Guide Is Ready", `${hi}
 <p style="margin:0 0 14px">Thanks for grabbing <strong>${esc(g?.title ?? "your guide")}</strong>. You can download it any time here:</p>
 <p>${btn(`${site.url}/api/download?guide=${encodeURIComponent(s.metadata?.id ?? "")}&session_id=${s.id}`, "Download PDF")}</p>
-<p style="margin:16px 0 0;padding:14px 16px;border-radius:12px;background:#f4f9fc;font-size:14px">💡 <strong>Want Every Guide?</strong> Elite members get all guides free, including every new one, plus weekly progress reviews. <a href="${site.url}/coaching" style="color:#2378b5;font-weight:700">See the Elite Plan</a></p>
+<p style="margin:16px 0 0;padding:14px 16px;border-radius:12px;background:#f7f7f7;font-size:14px">💡 <strong>Want Every Guide?</strong> Elite members get all guides free, including every new one, plus weekly progress reviews. <a href="${site.url}/coaching" style="color:#2b2b2b;font-weight:700">See the Elite Plan</a></p>
 ${receipt}`),
       );
     }
@@ -118,10 +118,10 @@ const day = (t: number) => new Date(t * 1000).toLocaleDateString("en-US", { mont
 const orderNo = (id: string) => id.replace(/^[a-z]+_(test_|live_)?/, "").slice(-10).toUpperCase();
 
 function receiptTable(rows: [string, string][], link?: string | null) {
-  return `<table width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 0;border:1px solid #e3eef6;border-radius:12px;border-collapse:separate;font-size:14px">
-<tr><td colspan="2" style="padding:12px 16px;border-bottom:1px solid #e3eef6;font-weight:800;letter-spacing:.08em;font-size:12px;color:#2378b5">RECEIPT</td></tr>
+  return `<table width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 0;border:1px solid #e8e8e8;border-radius:12px;border-collapse:separate;font-size:14px">
+<tr><td colspan="2" style="padding:12px 16px;border-bottom:1px solid #e8e8e8;font-weight:800;letter-spacing:.08em;font-size:12px;color:#2b2b2b">RECEIPT</td></tr>
 ${rows.map(([k, v]) => `<tr><td style="padding:8px 16px;color:#6b7280">${esc(k)}</td><td style="padding:8px 16px;text-align:right;font-weight:600">${esc(v)}</td></tr>`).join("")}
-${link ? `<tr><td colspan="2" style="padding:10px 16px 14px;border-top:1px solid #e3eef6"><a href="${link}" style="color:#2378b5;font-weight:700">View or download your invoice (PDF)</a></td></tr>` : ""}
+${link ? `<tr><td colspan="2" style="padding:10px 16px 14px;border-top:1px solid #e8e8e8"><a href="${link}" style="color:#2b2b2b;font-weight:700">View or download your invoice (PDF)</a></td></tr>` : ""}
 </table>`;
 }
 
@@ -184,7 +184,7 @@ ${manageBlock(inv.customer)}`));
 
 /** "Manage or cancel plan" link for plan emails, with the billing-cycle reminder. */
 function manageBlock(customer: Parameters<typeof manageUrl>[0]) {
-  return `<div style="margin:20px 0 0;padding:14px 16px;border-radius:12px;background:#f4f9fc;font-size:14px">
-<p style="margin:0 0 8px"><strong>Want to switch or cancel your plan?</strong> You can do it yourself any time: <a href="${manageUrl(customer)}" style="color:#2378b5;font-weight:700">Change or Cancel Plan</a></p>
+  return `<div style="margin:20px 0 0;padding:14px 16px;border-radius:12px;background:#f7f7f7;font-size:14px">
+<p style="margin:0 0 8px"><strong>Want to switch or cancel your plan?</strong> You can do it yourself any time: <a href="${manageUrl(customer)}" style="color:#2b2b2b;font-weight:700">Change or Cancel Plan</a></p>
 <p style="margin:0;color:#6b7280">${CANCEL_NOTE}</p></div>`;
 }

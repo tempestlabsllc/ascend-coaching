@@ -46,7 +46,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
           );
         })}
         <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-brand/40 bg-mist p-8 text-center">
-          <span className="text-4xl">📘</span>
+          <span className="text-4xl font-black text-ink">✦</span>
           <h3 className="mt-3 text-lg font-bold">More Guides Coming Soon</h3>
           <p className="mt-1 text-sm text-black/60">New starter guides are on the way. Check back soon.</p>
         </div>
