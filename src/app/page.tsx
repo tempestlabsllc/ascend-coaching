@@ -33,7 +33,7 @@ export default function Home() {
                 <span aria-hidden className="hero-mark-line" />
               </span>
             </h1>
-            <p className="mt-5 text-sm font-semibold uppercase tracking-[0.42em] text-black/55">Rise above all.</p>
+            <p className="mt-5 text-base font-semibold uppercase tracking-[0.42em] text-black/55 sm:text-sm">Rise above all.</p>
             <p className="mx-auto mt-7 max-w-xl text-lg text-black/70 lg:mx-0">
               1:1 online coaching from a real person with {site.yearsExperience} years of training experience. Training and nutrition built around your life, wherever you train.
             </p>
@@ -53,7 +53,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm text-black/50">Not sure where to start? <Link href="/book" className="font-semibold text-brand-dark underline">Book a free 30-minute call</Link> and we&apos;ll find the right fit together.</p>
+            <p className="mt-6 text-sm text-black/50">Not sure where to start? <Link href="/book" className="font-semibold text-brand-dark underline">Book a free 15-minute call</Link> and we&apos;ll find the right fit together.</p>
           </div>
 
           {/* Plan preview card (illustrative) */}
