@@ -6,7 +6,7 @@ export type QSection = { title: string; questions: [name: string, question: stri
 export const intakeQuestions: QSection[] = [
   { title: "About you", questions: [
     ["name", "Full name"],
-    ["phone", "Phone / WhatsApp number (with country code)"],
+    ["phone", "Phone number (with country code)"],
     ["email", "Email"],
     ["age", "Age"],
     ["sex", "Sex"],
