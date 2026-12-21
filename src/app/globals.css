@@ -323,10 +323,6 @@ body { background: var(--color-paper); }
 .hero-mark-line { display: block; height: 1px; width: clamp(1.5rem, 5vw, 3.25rem);
   background: linear-gradient(90deg, rgba(185,162,116,0), #b9a274, rgba(185,162,116,0)); }
 
-/* Sparkles follow the scroll (LiveEffects) instead of rising on their own */
-.page-chev-wrap { bottom: auto; will-change: transform; }
-.page-particle { animation: none; opacity: 1; }
-
 /* Hero "silk and stage" background (HeroBackground) */
 .silk-sky { position: absolute; inset: 0; background:
   radial-gradient(120% 80% at 50% -10%, #ffffff 0%, rgba(255,255,255,0) 60%),
