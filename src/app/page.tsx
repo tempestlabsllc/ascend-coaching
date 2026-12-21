@@ -53,7 +53,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm text-black/50">Not sure where to start? <Link href="/book" className="font-semibold text-brand-dark underline">Book a free 30-minute call</Link> and we&apos;ll find the right fit together.</p>
+            <p className="mt-6 text-sm text-black/50">Not sure where to start? <Link href="/book" className="font-semibold text-brand-dark underline">Book a free 15-minute call</Link> and we&apos;ll find the right fit together.</p>
           </div>
 
           {/* Plan preview card (illustrative) */}
