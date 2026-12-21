@@ -39,14 +39,14 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 // Simple branded email shell.
 export function emailLayout(title: string, body: string) {
-  return `<!doctype html><html><body style="margin:0;background:#f4f9fc;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#16181d">
+  return `<!doctype html><html><body style="margin:0;background:#f7f7f7;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#16181d">
 <table width="100%" cellpadding="0" cellspacing="0" style="padding:32px 12px"><tr><td align="center">
-<table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e3eef6">
-<tr><td style="background:#0a0a0a;padding:20px 28px;color:#fff;font-weight:800;letter-spacing:.08em;font-size:18px">ASCEND <span style="color:#3a9ad9;font-size:11px;letter-spacing:.4em">COACHING</span></td></tr>
+<table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e8e8e8">
+<tr><td style="background:#0a0a0a;padding:20px 28px;color:#fff;font-weight:800;letter-spacing:.08em;font-size:18px">ASCEND <span style="color:#111111;font-size:11px;letter-spacing:.4em">COACHING</span></td></tr>
 <tr><td style="padding:28px">
 <h1 style="margin:0 0 16px;font-size:22px">${esc(title)}</h1>
 ${body}
-<p style="margin:28px 0 0;color:#6b7280;font-size:13px">Questions? Just reply to this email or message me on Trainerize or WhatsApp.<br>${esc(site.name)} · <a href="${site.url}" style="color:#2378b5">${site.url.replace("https://", "")}</a></p>
+<p style="margin:28px 0 0;color:#6b7280;font-size:13px">Questions? Just reply to this email or message me on Trainerize or WhatsApp.<br>${esc(site.name)} · <a href="${site.url}" style="color:#2b2b2b">${site.url.replace("https://", "")}</a></p>
 </td></tr></table></td></tr></table></body></html>`;
 }
 export { esc };

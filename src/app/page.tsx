@@ -5,6 +5,7 @@ import HeroBackground from "@/components/HeroBackground";
 import FeatureGrid from "@/components/FeatureGrid";
 import Results from "@/components/Results";
 import CountUp from "@/components/CountUp";
+import GlowHalo from "@/components/GlowHalo";
 
 const steps = [
   { n: "01", t: "Pick Your Offer", d: "Choose the coaching plan that fits you and check out in a minute. I'll reach out within 24 hours to review everything." },
@@ -17,25 +18,22 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section data-spot className="relative flex min-h-[92vh] items-center overflow-hidden bg-white">
+      <section data-spot className="relative flex min-h-[92vh] items-center overflow-hidden bg-paper">
         <HeroBackground />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-white/70 px-4 py-1.5 text-sm font-semibold text-brand-dark shadow-sm backdrop-blur">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand" />
-              </span>
-              {site.name} · 1:1 online coaching
-            </span>
-            <h1 className="mt-7 text-5xl font-black uppercase leading-[0.92] tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]">
+            <p className="relative z-10 text-xs font-bold uppercase tracking-[0.32em] text-black/50">{site.name} · 1:1 online coaching</p>
+            <div className="relative mx-auto mt-8 mb-3 flex justify-center lg:ml-[85px] lg:w-[380px]">
+              <GlowHalo />
+            </div>
+            <h1 className="relative -mt-1 text-5xl font-black uppercase leading-[0.92] tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]">
               Start your <span className="text-shimmer">ascension</span> today
             </h1>
             <p className="mx-auto mt-7 max-w-xl text-lg text-black/70 lg:mx-0">
               1:1 online coaching from a real person with {site.yearsExperience} years of training experience. Training and nutrition built around your life, wherever you train.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <Link href="/coaching" className="btn-primary group shadow-[0_14px_34px_-10px_rgba(58,154,217,0.75)]">
+              <Link href="/coaching" className="btn-primary group shadow-[0_14px_34px_-10px_rgba(0,0,0,0.413)]">
                 Choose Your Plan
                 <span className="ml-2 transition-transform group-hover:translate-x-1">&rarr;</span>
               </Link>
@@ -55,8 +53,8 @@ export default function Home() {
 
           {/* Plan preview card (illustrative) */}
           <div aria-hidden className="relative mx-auto hidden w-full max-w-sm lg:block">
-            <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-[#89cff0]/40 to-brand/20 blur-2xl" />
-            <div className="hero-float relative rounded-3xl border border-white/80 bg-white p-6 shadow-[0_30px_80px_-30px_rgba(35,120,181,0.55)] backdrop-blur-xl">
+            <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-[#e9dcc0]/60 to-white/40 blur-2xl" />
+            <div className="hero-float relative rounded-3xl border border-white/80 bg-white p-6 shadow-[0_30px_80px_-30px_rgba(120,95,50,0.35)] backdrop-blur-xl">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-brand">Your plan</p>
@@ -66,7 +64,7 @@ export default function Home() {
               </div>
               <div className="mt-5 flex h-28 items-end gap-2">
                 {[38, 46, 42, 58, 64, 61, 78, 92].map((h, i) => (
-                  <div key={i} className="hero-bar flex-1 rounded-t-md bg-gradient-to-t from-brand to-[#89cff0]" style={{ height: `${h}%`, animationDelay: `${i * 0.08}s` }} />
+                  <div key={i} className="hero-bar flex-1 rounded-t-md bg-gradient-to-t from-brand to-[#cfcfcf]" style={{ height: `${h}%`, animationDelay: `${i * 0.08}s` }} />
                 ))}
               </div>
               <ul className="mt-5 space-y-2.5 text-sm">
@@ -82,7 +80,7 @@ export default function Home() {
               <p className="text-xs text-black/50">Message from your coach</p>
               <p className="text-sm font-bold">&ldquo;Great week. Adding weight Monday.&rdquo;</p>
             </div>
-            <div className="chip-float absolute -right-8 -top-8 rounded-2xl bg-[#89cff0] px-4 py-2.5 text-ink shadow-xl" style={{ animationDelay: "-1s" }}>
+            <div className="chip-float absolute -right-8 -top-8 rounded-2xl border border-black/10 bg-white px-4 py-2.5 text-ink shadow-xl" style={{ animationDelay: "-1s" }}>
               <p className="text-[11px] font-bold uppercase tracking-wider text-ink/60">Squat</p>
               <p className="text-lg font-black leading-none">+40 lbs</p>
             </div>
@@ -100,7 +98,7 @@ export default function Home() {
           {[0, 1].map((k) => (
             <div key={k} className="flex shrink-0 items-center gap-10 pr-10 text-lg font-black uppercase tracking-widest">
               {["Build muscle", "Get stronger", "Body recomposition", "Reach new goals", "Custom meal plans", "1:1 coaching", "Progress check-ins", "Lose body fat"].map((t) => (
-                <span key={t} className="flex items-center gap-10">{t}<span className="text-[#89cff0]">✦</span></span>
+                <span key={t} className="flex items-center gap-10">{t}<span className="text-[#e9dcc0]">✦</span></span>
               ))}
             </div>
           ))}
@@ -235,7 +233,7 @@ export default function Home() {
           <div className="relative">
           <h2 className="text-4xl font-black uppercase sm:text-5xl">Ready to Climb?</h2>
           <p className="mx-auto mt-4 max-w-xl text-black/65">Pick your plan today and get your custom program within days.</p>
-          <Link href="/coaching" className="btn-primary mt-8 shadow-[0_14px_34px_-10px_rgba(58,154,217,0.9)]">Choose Your Plan</Link>
+          <Link href="/coaching" className="btn-primary mt-8 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.495)]">Choose Your Plan</Link>
           </div>
         </div>
       </section>

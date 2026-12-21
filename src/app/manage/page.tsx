@@ -30,7 +30,7 @@ export default async function ManagePage({ searchParams }: { searchParams: Promi
       {signed && sub ? (
         <>
           <div className="mt-6 rounded-3xl bg-ink p-6 text-white">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#89cff0]">{name ? `Hi ${name}, your plan` : "Your plan"}</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#cfcfcf]">{name ? `Hi ${name}, your plan` : "Your plan"}</p>
             <p className="mt-1 text-2xl font-extrabold">{planLabel(sub.metadata?.tier)}</p>
             <p className="mt-1 text-sm text-white/70">{sub.cancel_at_period_end ? "Ends" : "Next billing date"}: {day(renewalOf(sub))}</p>
           </div>
@@ -50,7 +50,7 @@ export default async function ManagePage({ searchParams }: { searchParams: Promi
       )}
 
       <div className="mt-8 rounded-2xl bg-ink p-5 text-white">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#89cff0]">Good to Know</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-[#cfcfcf]">Good to Know</p>
         <p className="mt-1 text-white/85">{CANCEL_NOTE}</p>
       </div>
     </div>

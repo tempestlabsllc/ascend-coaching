@@ -33,7 +33,7 @@ export async function POST(req: Request) {
   const customer = found?.customer.id;
   if (customer && addr) {
     await sendEmail(addr, "Change or cancel your Ascend Coaching plan", emailLayout("Change or Cancel Your Plan", `<p style="margin:0 0 14px">Tap below to switch plans, cancel, update your card or download invoices.</p>
-<p><a href="${manageUrl(customer, new URL(req.url).origin)}" style="display:inline-block;background:#3a9ad9;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px">Change or Cancel Plan</a></p>
+<p><a href="${manageUrl(customer, new URL(req.url).origin)}" style="display:inline-block;background:#111111;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px">Change or Cancel Plan</a></p>
 <p style="margin:14px 0 0;font-size:14px">${CANCEL_NOTE}</p>
 <p style="margin:14px 0 0;color:#6b7280;font-size:13px">Didn't ask for this? You can ignore this email. Questions? Reply or email ${site.email}.</p>`));
   }
