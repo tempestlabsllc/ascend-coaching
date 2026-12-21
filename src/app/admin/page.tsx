@@ -19,7 +19,6 @@ export const dynamic = "force-dynamic";
 const money = (cents: number) => formatPrice(Math.round(cents));
 const day = (t: number) => new Date(t * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const isoDay = (s: unknown) => (typeof s === "string" ? day(Date.parse(s) / 1000) : "");
-const waLink = (phone: string) => `https://wa.me/${phone.replace(/\D/g, "")}`;
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
@@ -207,7 +206,6 @@ async function Clients(s: Stripe, since: number) {
                 <div className="mt-3 flex flex-wrap gap-2 text-sm">
                   {c.email && <a className="rounded-full border border-black/20 px-3 py-1" href={`mailto:${c.email}`}>Email</a>}
                   {phone && <a className="rounded-full border border-black/20 px-3 py-1" href={`tel:${phone}`}>Call</a>}
-                  {phone && <a className="rounded-full border border-black/20 px-3 py-1" href={waLink(phone)} target="_blank" rel="noopener">WhatsApp</a>}
                   {c.email && <a className="rounded-full border border-black/20 px-3 py-1" href={`/admin?tab=forms&q=${encodeURIComponent(c.email)}`}>{intake ? "Intake & Check-Ins" : "Forms"}</a>}
                 </div>
                 {c.email && <p className="mt-2 truncate text-xs text-black/50">{c.email}{phone ? ` · ${phone}` : ""}</p>}
