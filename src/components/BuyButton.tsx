@@ -5,7 +5,7 @@ export default function BuyButton({
   kind, id, label, className = "btn-primary w-full", askEmail = false, emailNote,
 }: {
   kind: "tier" | "guide"; id: string; label: string; className?: string;
-  /** Ask for an email before checkout (coaching plans: used for the new-client discount). */
+  /** Ask for an email before checkout (coaching plans: Stripe checkout uses that same address). */
   askEmail?: boolean;
   emailNote?: string;
 }) {

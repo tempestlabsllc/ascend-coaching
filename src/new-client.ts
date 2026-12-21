@@ -2,8 +2,8 @@ import type Stripe from "stripe";
 import { stripe } from "@/lib";
 import { newClientDiscount } from "@/config/site";
 
-// New-client discount: % off the first month of coaching, applied automatically at
-// checkout for anyone who has never had a coaching plan. The coupons live in Stripe
+// New-client discount: % off the first month of coaching. Visitors enter their email in
+// the pop-up and get a one-time code by email (see issueNewClientCode). The coupons live in Stripe
 // (Dashboard → Product catalog → Coupons) and are created here the first time they're
 // needed, so nothing has to be set up by hand.
 
@@ -50,4 +50,55 @@ export async function newClientCoupon() {
     if (again?.valid) return again.id;
     throw e;
   }
+}
+
+// Emailed codes: a visitor enters their email, and if they've never had a plan they get
+// their own one-time code (max 1 use) for the coupon above. The coupon's duration is
+// "once", so it only takes the % off the first month; renewals are full price.
+// One code per email: asking again re-sends the same unused code.
+
+const CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O/1/I to avoid typos
+function randomCode() {
+  const bytes = crypto.getRandomValues(new Uint8Array(6));
+  return `NEW${newClientDiscount.percent}-${Array.from(bytes, (b) => CHARS[b % CHARS.length]).join("")}`;
+}
+
+/** Finds this email's earlier code. Returns it while unused, or "used" once redeemed. */
+async function existingCode(couponId: string, email: string) {
+  let n = 0;
+  for await (const p of stripe!.promotionCodes.list({ coupon: couponId, limit: 100 })) {
+    if (p.metadata?.email === email) {
+      if (p.times_redeemed > 0) return "used" as const;
+      if (!p.active) continue;
+      return p.code;
+    }
+    if (++n >= 2000) break;
+  }
+  return null;
+}
+
+export type IssueResult = { ok: true; code: string } | { ok: false; reason: "not-new" | "used" };
+
+/** Creates (or finds) the one-time new-client code for this email. */
+export async function issueNewClientCode(rawEmail: string): Promise<IssueResult> {
+  const email = rawEmail.trim().toLowerCase();
+  if (!(await isNewClient(email))) return { ok: false, reason: "not-new" };
+  const couponId = await newClientCoupon();
+  const found = await existingCode(couponId, email);
+  if (found === "used") return { ok: false, reason: "used" };
+  if (found) return { ok: true, code: found };
+  for (let i = 0; i < 3; i++) {
+    try {
+      const p = await stripe!.promotionCodes.create({
+        promotion: { type: "coupon", coupon: couponId },
+        code: randomCode(),
+        max_redemptions: 1,
+        metadata: { created_by: "ascend-site", purpose: "new-client", email },
+      });
+      return { ok: true, code: p.code };
+    } catch (e) {
+      if (i === 2) throw e; // a clash with an existing code is astronomically rare; retry anyway
+    }
+  }
+  throw new Error("unreachable");
 }

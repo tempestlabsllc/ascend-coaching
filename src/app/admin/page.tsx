@@ -397,7 +397,10 @@ async function Leads() {
 }
 
 async function Discounts(s: Stripe, { msg, err, edit }: Params) {
-  const promos = await getPromoCodes(s);
+  const all = await getPromoCodes(s);
+  // Emailed new-client codes are one per person, so they're counted here instead of listed.
+  const nc = all.filter((p) => p.metadata?.purpose === "new-client");
+  const promos = all.filter((p) => p.metadata?.purpose !== "new-client");
   const editing = edit ? promos.find((p) => p.id === edit) : undefined;
   const ec = editing ? couponOf(editing) : null;
   const active = promos.filter((p) => p.active);
@@ -410,7 +413,7 @@ async function Discounts(s: Stripe, { msg, err, edit }: Params) {
         <p className="mt-1 text-sm text-black/60">Customers type these at checkout. They work on every plan and guide.</p>
         <p className="mt-3 rounded-xl border border-black/10 bg-card p-3 text-sm text-black/70">
           <strong className="text-ink">New-client discount: {newClientDiscount.enabled ? `on, ${newClientDiscount.percent}% off the first month` : "off"}.</strong>{" "}
-          Applied automatically at checkout to anyone who has never had a coaching plan (no code needed). It shows in Stripe under Coupons as &ldquo;New client: {newClientDiscount.percent}% off first month&rdquo;. A new client can&apos;t add a code on top of it.
+          Visitors enter their email in the site pop-up. If they&apos;ve never had a coaching plan, they get their own code by email (NEW{newClientDiscount.percent}-…) that works once, on the first month only. One code per email. They show in Stripe under Coupons as &ldquo;New client: {newClientDiscount.percent}% off first month&rdquo;. Codes sent so far: {nc.length}, used: {nc.filter((p) => p.times_redeemed > 0).length}.
         </p>
         {msg && <p className="mt-4 rounded-xl bg-green-50 p-3 text-sm text-green-800">{msg}</p>}
         {err && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}

@@ -1,8 +1,7 @@
 import { NextResponse, after } from "next/server";
 import { ensureWebhook } from "@/stripe-setup";
-import { tiers, guides, site, newClientDiscount } from "@/config/site";
+import { tiers, guides, site } from "@/config/site";
 import { stripe } from "@/lib";
-import { isNewClient, newClientCoupon } from "@/new-client";
 
 export async function POST(req: Request) {
   const { kind, id, email: rawEmail } = await req.json().catch(() => ({}));
@@ -26,16 +25,7 @@ export async function POST(req: Request) {
   const name = "name" in item ? `${item.name} Coaching` : item.title;
   const amount = item.priceCents;
 
-  // New clients (no earlier coaching plan under this email) get the first-month discount
-  // automatically. The email is passed to Stripe so checkout uses that same address.
-  let coupon: string | null = null;
-  if (isSub && email && newClientDiscount.enabled) {
-    try {
-      if (await isNewClient(email)) coupon = await newClientCoupon();
-    } catch (e) {
-      console.error("New-client discount check failed", (e as Error)?.message ?? e);
-    }
-  }
+  // New clients get their one-time code by email (from the pop-up) and type it at checkout.
   const session = await stripe.checkout.sessions.create({
     mode: isSub ? "subscription" : "payment",
     line_items: [{
@@ -48,14 +38,14 @@ export async function POST(req: Request) {
         ...(isSub ? { recurring: { interval: "month" as const, interval_count: 1 } } : {}),
       },
     }],
-    metadata: { kind, id, ...(isSub ? { term: "monthly" } : {}), ...(coupon ? { new_client_discount: coupon } : {}) },
+    metadata: { kind, id, ...(isSub ? { term: "monthly" } : {}) },
     ...(email ? { customer_email: email } : {}),
     // Shown next to the pay button on Stripe's checkout page.
     ...(kind === "tier"
       ? { custom_text: { submit: { message: "After you subscribe, your coach will reach out within 24 hours to review everything with you, then you'll work together on Trainerize." } } }
       : {}),
-    // Stripe allows one discount per checkout: new clients get theirs applied, everyone else can enter a code.
-    ...(coupon ? { discounts: [{ coupon }] } : { allow_promotion_codes: true }),
+    // Discount codes (including emailed new-client codes) are entered on Stripe's checkout page.
+    allow_promotion_codes: true,
     ...(kind === "tier" ? { phone_number_collection: { enabled: true } } : {}),
     billing_address_collection: "auto",
     // Stripe Tax: turn on once Tax is set up in the Stripe dashboard (Settings → Tax).

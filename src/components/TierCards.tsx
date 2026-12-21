@@ -2,6 +2,7 @@
 import { tiers, formatPrice, newClientDiscount, type Tier } from "@/config/site";
 import { firstMonthCents } from "@/new-client-price";
 import BuyButton from "./BuyButton";
+import { openDiscountPopup } from "./DiscountPopup";
 
 type Look = { head: string; name: string; sub: string; price: string; muted: string; badge: string; badgeText: string; check: string; button: string; frame: string; glow: string };
 const looks: Record<Tier["color"], Look> = {
@@ -105,14 +106,15 @@ function TierCard({ t }: { t: Tier }) {
           {newClientDiscount.enabled && (
             <p className="mt-7 rounded-xl bg-brand/10 px-4 py-3 text-sm text-ink">
               <strong>New client? {newClientDiscount.percent}% off your first month.</strong>{" "}
-              Your first month is {formatPrice(firstMonthCents(t))}, then {formatPrice(t.priceCents)}/month.
+              Your first month is {formatPrice(firstMonthCents(t))}, then {formatPrice(t.priceCents)}/month.{" "}
+              <button type="button" onClick={openDiscountPopup} className="font-semibold underline">Get your code</button>
             </p>
           )}
           <div className={newClientDiscount.enabled ? "mt-4" : "mt-7"}>
             <BuyButton
               kind="tier" id={t.id} label={`Choose ${t.name}`} className={s.button}
               askEmail
-              emailNote={newClientDiscount.enabled ? `New clients get ${newClientDiscount.percent}% off their first month, applied automatically at checkout.` : undefined}
+              emailNote={newClientDiscount.enabled ? `Have a new-client code? Enter it on the checkout page under "Add promotion code".` : undefined}
             />
           </div>
         </div>
