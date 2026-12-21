@@ -21,7 +21,10 @@ export default function Home() {
         <HeroBackground />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="text-center lg:text-left">
-            <p className="relative z-10 text-xs font-bold uppercase tracking-[0.32em] text-black/50">1:1 online coaching</p>
+            <p className="relative z-10 inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.32em] text-black/50">
+              <span aria-label="Online now" className="online-dot" />
+              1:1 online coaching
+            </p>
             <h1 className="hero-mark relative mt-6 inline-block font-logo uppercase">
               <span className="hero-mark-word block">Ascend</span>
               <span className="hero-mark-sub mt-2 flex items-center justify-center gap-4">
@@ -113,7 +116,7 @@ export default function Home() {
           {[
             { to: site.yearsExperience, suffix: "", label: "years of training" },
             { to: 33, suffix: " lbs", label: "lost in 3 months (180 → 147)" },
-            { to: 10, suffix: "k", label: "followers on Instagram" },
+            { to: 12, suffix: "k+", label: "followers on Instagram" },
             { to: 30, suffix: "k", label: "followers on TikTok" },
           ].map((s) => (
             <div key={s.label} className="lift rounded-2xl border border-black/10 bg-card p-6 text-center">
