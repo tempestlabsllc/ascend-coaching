@@ -76,6 +76,7 @@ export const tiers: Tier[] = [
     details: [
       { label: "Your plan", value: "Fully custom program and meal plan built from your questionnaire, delivered in the ABC Trainerize app within 3 days" },
       { label: "Updates", value: "Program and nutrition adjusted every 4 weeks based on your progress" },
+      { label: "Supplements", value: "Advice on which supplements are worth taking for your goals, how much and when" },
       { label: "Support", value: "24/7 1:1 messaging on Trainerize, whenever you need it" },
     ],
     features: [
@@ -83,6 +84,7 @@ export const tiers: Tier[] = [
       "Fully custom program built for you",
       "Bi-weekly review with specific feedback on your progress so far",
       "Custom meal plan",
+      "Supplement advice and help: what's worth taking for your goals, how much and when",
       "24/7 messaging on Trainerize, to answer any questions whenever you need it",
     ],
     highlighted: true,
