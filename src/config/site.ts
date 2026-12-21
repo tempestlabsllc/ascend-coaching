@@ -15,8 +15,13 @@ export const site = {
   email: "supportascendcoaching@gmail.com",
   instagram: "https://www.instagram.com/eddyy.raw/",
   instagramHandle: "@eddyy.raw",
-  tiktok: "https://www.tiktok.com/@.eddyy",
-  tiktokHandle: "@.eddyy",
+  tiktok: "https://www.tiktok.com/@eddyy.raw",
+  tiktokHandle: "@eddyy.raw",
+  // Accounts whose live follower counts show on the home page (refreshed every few minutes).
+  instagramUsername: "eddyy.raw",
+  tiktokUsername: "eddyy.raw",
+  // Shown only until the first live count has been fetched.
+  followerFallback: { instagram: 10000, tiktok: 30000 },
   currency: "usd",
   // Stripe Customer Portal login link (Stripe Dashboard → Settings → Billing → Customer portal).
   // Lets clients cancel, switch tiers, update cards and download invoices themselves.

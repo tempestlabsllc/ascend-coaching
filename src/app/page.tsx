@@ -5,6 +5,7 @@ import HeroBackground from "@/components/HeroBackground";
 import FeatureGrid from "@/components/FeatureGrid";
 import Results from "@/components/Results";
 import CountUp from "@/components/CountUp";
+import LiveFollowers from "@/components/LiveFollowers";
 import GlowHalo from "@/components/GlowHalo";
 
 const steps = [
@@ -111,14 +112,13 @@ export default function Home() {
           {[
             { to: site.yearsExperience, suffix: "", label: "years of training" },
             { to: 33, suffix: " lbs", label: "lost in 3 months (180 → 147)" },
-            { to: 10, suffix: "k", label: "followers on Instagram" },
-            { to: 30, suffix: "k", label: "followers on TikTok" },
           ].map((s) => (
             <div key={s.label} className="lift rounded-2xl border border-black/10 bg-card p-6 text-center">
               <p className="text-4xl font-black text-brand sm:text-5xl"><CountUp to={s.to} suffix={s.suffix} /></p>
               <p className="mt-1 text-sm text-black/60">{s.label}</p>
             </div>
           ))}
+          <LiveFollowers initial={site.followerFallback} links={{ instagram: site.instagram, tiktok: site.tiktok }} />
         </div>
       </section>
 
