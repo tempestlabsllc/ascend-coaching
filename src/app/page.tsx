@@ -22,13 +22,19 @@ export default function Home() {
         <HeroBackground />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="text-center lg:text-left">
-            <p className="relative z-10 text-xs font-bold uppercase tracking-[0.32em] text-black/50">{site.name} · 1:1 online coaching</p>
-            <div className="relative mx-auto mt-8 mb-3 flex justify-center lg:ml-[85px] lg:w-[380px]">
+            <p className="relative z-10 text-xs font-bold uppercase tracking-[0.32em] text-black/50">1:1 online coaching</p>
+            <div className="relative mx-auto mt-8 mb-3 flex justify-center lg:ml-[32px] lg:w-[380px]">
               <GlowHalo />
             </div>
-            <h1 className="relative -mt-1 text-5xl font-black uppercase leading-[0.92] tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]">
-              Start your <span className="text-shimmer">ascension</span> today
+            <h1 className="hero-mark relative -mt-2 inline-block font-logo uppercase">
+              <span className="hero-mark-word block">Ascend</span>
+              <span className="hero-mark-sub mt-2 flex items-center justify-center gap-4">
+                <span aria-hidden className="hero-mark-line" />
+                Coaching
+                <span aria-hidden className="hero-mark-line" />
+              </span>
             </h1>
+            <p className="mt-5 text-sm font-semibold uppercase tracking-[0.42em] text-black/55">Rise above. Stay there.</p>
             <p className="mx-auto mt-7 max-w-xl text-lg text-black/70 lg:mx-0">
               1:1 online coaching from a real person with {site.yearsExperience} years of training experience. Training and nutrition built around your life, wherever you train.
             </p>
