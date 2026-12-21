@@ -39,6 +39,8 @@ export async function POST(req: Request) {
 <p><a href="${site.url}/coaching" style="display:inline-block;background:#111111;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px">See Coaching Plans</a></p>`));
   if (!sent.ok) {
     console.error("New-client code email failed", sent.error);
+    // Shows in /admin → Activity, so the reason (usually Resend setup) is easy to find.
+    await logActivity("lead", `New-client code email failed: ${email}`, `Code ${result.code} was made but not emailed. ${sent.error ?? ""}`, { alert: true });
     return NextResponse.json({ ok: false, message: "We couldn't email your code. Please try again." }, { status: 502 });
   }
 
