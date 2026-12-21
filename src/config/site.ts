@@ -21,7 +21,7 @@ export const site = {
   instagramUsername: "eddyy.raw",
   tiktokUsername: "eddyy.raw",
   // Shown only until the first live count has been fetched.
-  followerFallback: { instagram: 10000, tiktok: 30000 },
+  followerFallback: { instagram: 12000, tiktok: 30000 },
   currency: "usd",
   // Stripe Customer Portal login link (Stripe Dashboard → Settings → Billing → Customer portal).
   // Lets clients cancel, switch tiers, update cards and download invoices themselves.
