@@ -11,7 +11,7 @@ export default function Terms() {
       </section>
       <section>
         <h2>1. Our Services</h2>
-        <p>{site.name} provides online fitness and nutrition coaching, delivered through ABC Trainerize and messaging (Trainerize or WhatsApp), and digital guides. Your coach shares knowledge built from years of hands-on training experience and research. Your coach is not a doctor, dietitian or other licensed healthcare provider, and is not a certified personal trainer.</p>
+        <p>{site.name} provides online fitness and nutrition coaching, delivered through ABC Trainerize including 1:1 messaging, and digital guides. Your coach shares knowledge built from years of hands-on training experience and research. Your coach is not a doctor, dietitian or other licensed healthcare provider, and is not a certified personal trainer.</p>
       </section>
       <section>
         <h2>2. Not Medical Advice</h2>
@@ -48,7 +48,7 @@ export default function Terms() {
       </section>
       <section>
         <h2>8. Third-Party Services and Links</h2>
-        <p>We use third-party services such as Stripe, Calendly, ABC Trainerize and WhatsApp, and our content may link to other websites. Their own terms and policies apply, and we are not responsible for them.</p>
+        <p>We use third-party services such as Stripe, Calendly, and ABC Trainerize, and our content may link to other websites. Their own terms and policies apply, and we are not responsible for them.</p>
       </section>
       <section>
         <h2>9. Affiliate Disclosure</h2>

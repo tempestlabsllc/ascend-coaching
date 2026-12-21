@@ -56,7 +56,7 @@ export const tiers: Tier[] = [
       { label: "Your plan", value: "A custom workout built for your goals plus calorie and macro targets, delivered in the ABC Trainerize app within 3 days" },
       { label: "Check-ins", value: "Monthly check-in on how it's going and how you're feeling, then your plan and macros are adjusted" },
       { label: "Updates", value: "Your workout is updated every month" },
-      { label: "Support", value: "1:1 contact on Trainerize or WhatsApp" },
+      { label: "Support", value: "1:1 contact on Trainerize" },
     ],
     features: [
       "Custom workout built specifically for your goals (updated monthly)",
@@ -76,14 +76,16 @@ export const tiers: Tier[] = [
     details: [
       { label: "Your plan", value: "Fully custom program and meal plan built from your questionnaire, delivered in the ABC Trainerize app within 3 days" },
       { label: "Updates", value: "Program and nutrition adjusted every 4 weeks based on your progress" },
-      { label: "Support", value: "24/7 1:1 messaging on Trainerize or WhatsApp, whenever you need it" },
+      { label: "Supplements", value: "Advice on which supplements are worth taking for your goals, how much and when" },
+      { label: "Support", value: "24/7 1:1 messaging on Trainerize, whenever you need it" },
     ],
     features: [
       "Everything in Starter",
       "Fully custom program built for you",
       "Bi-weekly review with specific feedback on your progress so far",
       "Custom meal plan",
-      "24/7 messaging on Trainerize or WhatsApp, to answer any questions whenever you need it",
+      "Supplement advice and help: what's worth taking for your goals, how much and when",
+      "24/7 messaging on Trainerize, to answer any questions whenever you need it",
     ],
     highlighted: true,
   },
@@ -234,7 +236,7 @@ export const testimonials: { name: string; result: string; quote: string }[] = [
 export const faqs = [
   { q: "How does online coaching work?", a: "After you sign up, you fill in the intake questionnaire. I build your training and nutrition plan, deliver it within a few days, and we check in on the schedule for your tier." },
   { q: "What happens after I buy?", a: "Within 24 hours of your purchase, I'll reach out to you personally to review everything: your goals, your plan and how we'll work together." },
-  { q: "What app do you use?", a: "Your workouts and tracking live in the ABC Trainerize app (free for clients on iPhone and Android). You follow each session there, log your weights and reps, and track your progress. Day-to-day 1:1 contact with your coach happens on Trainerize or WhatsApp, whichever you prefer." },
+  { q: "What app do you use?", a: "Your workouts and tracking live in the ABC Trainerize app (free for clients on iPhone and Android). You follow each session there, log your weights and reps, and track your progress. Day-to-day 1:1 contact with your coach happens right there in Trainerize too." },
   { q: "Do I need a gym?", a: "No. Plans can be built for a full gym, a home setup, or bodyweight only." },
   { q: "I'm a complete beginner. Is this for me?", a: "Yes. Every plan starts from where you are now, with clear instructions and form guidance." },
   { q: "Can I switch tiers or cancel?", a: "Yes. Plans can be upgraded, downgraded or cancelled anytime before your next billing date." },

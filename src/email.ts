@@ -46,7 +46,7 @@ export function emailLayout(title: string, body: string) {
 <tr><td style="padding:28px">
 <h1 style="margin:0 0 16px;font-size:22px">${esc(title)}</h1>
 ${body}
-<p style="margin:28px 0 0;color:#6b7280;font-size:13px">Questions? Just reply to this email or message me on Trainerize or WhatsApp.<br>${esc(site.name)} · <a href="${site.url}" style="color:#2b2b2b">${site.url.replace("https://", "")}</a></p>
+<p style="margin:28px 0 0;color:#6b7280;font-size:13px">Questions? Just reply to this email or message me on Trainerize.<br>${esc(site.name)} · <a href="${site.url}" style="color:#2b2b2b">${site.url.replace("https://", "")}</a></p>
 </td></tr></table></td></tr></table></body></html>`;
 }
 export { esc };

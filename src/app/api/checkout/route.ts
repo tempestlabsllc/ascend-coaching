@@ -52,7 +52,7 @@ export async function POST(req: Request) {
     ...(email ? { customer_email: email } : {}),
     // Shown next to the pay button on Stripe's checkout page.
     ...(kind === "tier"
-      ? { custom_text: { submit: { message: "Download WhatsApp: after you subscribe, your coach will message you there within 24 hours to review everything with you." } } }
+      ? { custom_text: { submit: { message: "After you subscribe, your coach will reach out within 24 hours to review everything with you, then you'll work together on Trainerize." } } }
       : {}),
     // Stripe allows one discount per checkout: new clients get theirs applied, everyone else can enter a code.
     ...(coupon ? { discounts: [{ coupon }] } : { allow_promotion_codes: true }),

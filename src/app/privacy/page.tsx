@@ -12,7 +12,7 @@ export default function Privacy() {
       <section>
         <h2>Information We Collect</h2>
         <ul>
-          <li><b>Contact details:</b> your name, email address and phone/WhatsApp number.</li>
+          <li><b>Contact details:</b> your name, email address and phone number.</li>
           <li><b>Health and fitness information:</b> what you share in the questionnaire and check-ins, such as age, height, weight, goals, training history, diet, sleep, injuries, medical conditions and medications, plus any progress photos or measurements you send.</li>
           <li><b>Purchase information:</b> what you bought and when. Payments are processed by Stripe; we never see or store your full card number.</li>
           <li><b>Guide signups:</b> your email address when you unlock a free guide.</li>
@@ -32,7 +32,7 @@ export default function Privacy() {
         <h2>Who We Share It With</h2>
         <p>We use trusted services to run the business. They only receive what they need to do their job:</p>
         <ul>
-          <li><b>Stripe</b> (payments and billing), <b>Calendly</b> (call booking), <b>ABC Trainerize</b> (your plan, tracking and messaging), <b>WhatsApp</b> (messaging, if you choose it), <b>FormSubmit</b> (delivering form submissions to our inbox), <b>Upstash</b> (secure storage of form submissions and guide signups) and <b>Vercel</b> (website hosting).</li>
+          <li><b>Stripe</b> (payments and billing), <b>Calendly</b> (call booking), <b>ABC Trainerize</b> (your plan, tracking and messaging), <b>FormSubmit</b> (delivering form submissions to our inbox), <b>Upstash</b> (secure storage of form submissions and guide signups) and <b>Vercel</b> (website hosting).</li>
           <li><b>Tempest Labs (tempestlabs.shop):</b> when you unlock a free guide and tick the box agreeing to it, your email address is shared with Tempest Labs so they can send you emails. We do not share your questionnaire, health information or phone number with Tempest Labs.</li>
         </ul>
         <p>We do not sell your health information. We may disclose information if required by law.</p>
