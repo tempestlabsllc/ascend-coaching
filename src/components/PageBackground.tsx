@@ -1,12 +1,12 @@
 // Site-wide live background. Sits behind every page: soft brand-colour glows that
 // drift slowly and shift with scroll (parallax via --sy, set in LiveEffects), plus
-// twinkling four-point sparkles that glide with your scroll (each at its own depth, wrapping
+// twinkling four-point sparkles that glide upward as you scroll (either direction) (each at its own depth, wrapping
 // around the screen; positions set in LiveEffects). Pure CSS transforms,
 // no blur filters, so it stays smooth on phones. Off for prefers-reduced-motion.
-// 64 particles from a fixed seed, so server and browser render the same set.
+// 26 particles from a fixed seed, so server and browser render the same set.
 let seed = 11;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const particles = Array.from({ length: 64 }, () => ({
+const particles = Array.from({ length: 26 }, () => ({
   left: `${(rnd() * 98 + 1).toFixed(1)}%`,
   size: +(12 + rnd() * 16).toFixed(1),
   speed: +(0.2 + rnd() * 0.7).toFixed(2),

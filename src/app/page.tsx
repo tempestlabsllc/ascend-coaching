@@ -5,7 +5,6 @@ import HeroBackground from "@/components/HeroBackground";
 import FeatureGrid from "@/components/FeatureGrid";
 import Results from "@/components/Results";
 import CountUp from "@/components/CountUp";
-import GlowHalo from "@/components/GlowHalo";
 
 const steps = [
   { n: "01", t: "Pick Your Offer", d: "Choose the coaching plan that fits you and check out in a minute. I'll reach out within 24 hours to review everything." },
@@ -23,10 +22,7 @@ export default function Home() {
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="text-center lg:text-left">
             <p className="relative z-10 text-xs font-bold uppercase tracking-[0.32em] text-black/50">1:1 online coaching</p>
-            <div className="relative mx-auto mt-8 mb-3 flex justify-center lg:ml-[32px] lg:w-[380px]">
-              <GlowHalo />
-            </div>
-            <h1 className="hero-mark relative -mt-2 inline-block font-logo uppercase">
+            <h1 className="hero-mark relative mt-6 inline-block font-logo uppercase">
               <span className="hero-mark-word block">Ascend</span>
               <span className="hero-mark-sub mt-2 flex items-center justify-center gap-4">
                 <span aria-hidden className="hero-mark-line" />

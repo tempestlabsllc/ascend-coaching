@@ -15,16 +15,20 @@ export default function LiveEffects() {
 
     const bar = document.getElementById("scroll-bar");
     const root = document.documentElement;
-    // Background sparkles glide with the scroll, each at its own speed, and wrap
+    // Background sparkles rise as you scroll, each at its own speed, and wrap
     // around the screen so they never run out. Skipped for reduced motion.
     const sparks = Array.from(document.querySelectorAll<HTMLElement>(".page-chev-wrap"));
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Travel counts scroll distance in either direction, so sparkles only ever rise.
+    let travel = 0, lastY = scrollY;
     const moveSparks = () => {
       if (still) return;
+      travel += Math.abs(scrollY - lastY);
+      lastY = scrollY;
       const span = innerHeight + 80;
       for (const el of sparks) {
         const y0 = Number(el.dataset.y) * innerHeight;
-        const y = ((((y0 - scrollY * Number(el.dataset.k)) % span) + span) % span) - 40;
+        const y = ((((y0 - travel * Number(el.dataset.k)) % span) + span) % span) - 40;
         el.style.transform = `translate3d(0, ${(y - y0).toFixed(1)}px, 0)`;
       }
     };
