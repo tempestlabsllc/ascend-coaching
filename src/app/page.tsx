@@ -30,7 +30,7 @@ export default function Home() {
                 <span aria-hidden className="hero-mark-line" />
               </span>
             </h1>
-            <p className="mt-5 text-sm font-semibold uppercase tracking-[0.42em] text-black/55">Rise above. Stay there.</p>
+            <p className="mt-5 text-sm font-semibold uppercase tracking-[0.42em] text-black/55">Rise above all.</p>
             <p className="mx-auto mt-7 max-w-xl text-lg text-black/70 lg:mx-0">
               1:1 online coaching from a real person with {site.yearsExperience} years of training experience. Training and nutrition built around your life, wherever you train.
             </p>
